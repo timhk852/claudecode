@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sydney Marathon 2024 &mdash; Race &amp; Training Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red:    #C8102E;
+  --gold:   #C69214;
+  --navy:   #0D2240;
+  --sky:    #009AC7;
+  --light:  #F4F6F9;
+  --mid:    #E2E7EE;
+  --text:   #1A1F2B;
+  --muted:  #5A6270;
+  --white:  #FFFFFF;
+  --mono:   'Courier New', monospace;
+}
+body { font-family: 'Barlow', sans-serif; background: var(--light); color: var(--text); font-size: 14px; line-height: 1.5; }
+
+/* ── Header ── */
+.site-header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 0;
+  border-bottom: 4px solid var(--red);
+}
+.header-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: stretch; gap: 0;
+}
+.header-flag {
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 28px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px; font-weight: 900;
+  color: var(--white); letter-spacing: -1px;
+  line-height: 1;
+}
+.header-text {
+  padding: 18px 28px;
+  flex: 1;
+}
+.header-subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: .15em;
+  color: var(--sky); text-transform: uppercase; margin-bottom: 4px;
+}
+.header-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px; font-weight: 900; line-height: 1;
+  color: var(--white); letter-spacing: -.5px;
+}
+.header-date {
+  font-size: 13px; color: rgba(255,255,255,.65); margin-top: 5px;
+}
+.header-meta {
+  display: flex; gap: 24px; padding: 18px 28px; align-items: center;
+  border-left: 1px solid rgba(255,255,255,.1);
+}
+.hm-stat { text-align: center; }
+.hm-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px; font-weight: 700; color: var(--gold); display: block;
+}
+.hm-lbl { font-size: 10px; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ── Page wrapper ── */
+.page { max-width: 1400px; margin: 0 auto; padding: 24px 20px 48px; }
+
+/* ── Section titles ── */
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px; font-weight: 700; color: var(--navy);
+  text-transform: uppercase; letter-spacing: .05em;
+  border-left: 4px solid var(--red);
+  padding-left: 12px; margin: 32px 0 16px;
+}
+.section-title span { color: var(--red); }
+
+/* ── Race day grid ── */
+.race-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px; margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--mid);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.stat-label { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.stat-value { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1; }
+.stat-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ── Race splits ── */
+.splits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px; margin-bottom: 24px;
+}
+.split-card {
+  background: var(--white);
+  border: 1px solid var(--mid);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.split-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  min-width: 52px;
+}
+.split-bar-wrap { flex: 1; height: 6px; background: var(--mid); border-radius: 3px; overflow: hidden; }
+.split-bar { height: 100%; border-radius: 3px; }
+.split-pace {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--navy);
+  min-width: 44px; text-align: right;
+}
+
+/* ── Insights ── */
+.insights { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+@media (max-width: 700px) { .insights { grid-template-columns: 1fr; } }
+.insight {
+  background: var(--white); border: 1px solid var(--mid); border-radius: 8px;
+  padding: 14px 16px; border-left: 3px solid transparent;
+}
+.insight.pos { border-left-color: #2E7D32; }
+.insight.neg { border-left-color: var(--red); }
+.insight.warn { border-left-color: var(--gold); }
+.insight-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+.insight-body { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+/* ── Weekly chart ── */
+.weekly-bars { display: flex; align-items: flex-end; gap: 4px; height: 80px; margin-bottom: 6px; }
+.wb {
+  flex: 1; border-radius: 3px 3px 0 0;
+  position: relative; cursor: default;
+  transition: opacity .15s;
+}
+.wb:hover { opacity: .8; }
+.wb-label { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; color: var(--muted); white-space: nowrap; }
+.weekly-axis { display: flex; gap: 4px; border-top: 1px solid var(--mid); padding-top: 4px; margin-bottom: 4px; }
+.wa-item { flex: 1; font-size: 9px; color: var(--muted); text-align: center; }
+.chart-note { font-size: 11px; color: var(--muted); }
+
+/* ── Cross-training ── */
+.cross-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px; margin-bottom: 24px;
+}
+.cross-card {
+  background: var(--white); border: 1px solid var(--mid); border-radius: 8px;
+  padding: 12px 14px; text-align: center;
+}
+.cross-icon { font-size: 22px; margin-bottom: 6px; }
+.cross-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.cross-val { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: var(--navy); }
+
+/* ── Legend ── */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 12px; font-size: 11px; color: var(--muted);
+  padding: 10px 14px; background: var(--white); border: 1px solid var(--mid); border-radius: 8px;
+}
+.leg-item { display: flex; align-items: center; gap: 5px; }
+.leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.leg-rect { width: 12px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── Training table ── */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--mid);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 12px; min-width: 960px;
+}
+thead {
+  background: var(--navy); color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+th { padding: 9px 9px; text-align: left; white-space: nowrap; border-right: 1px solid rgba(255,255,255,.08); }
+th:last-child { border-right: none; }
+td { padding: 6px 9px; border-bottom: 1px solid var(--mid); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+
+/* Month headers */
+.month-hdr td {
+  background: var(--navy); color: var(--white);
+  padding: 8px 12px; font-size: 11px;
+  border-bottom: none;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.month-hdr { display: table-row; }
+.month-hdr td { display: table-cell; }
+.mh-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+}
+.mh-stats { font-size: 11px; color: rgba(255,255,255,.6); float: right; }
+
+/* Key rows */
+.key-row td { background: #FEF9EE; }
+.key-row td:first-child { border-left: 3px solid var(--gold); padding-left: 6px; }
+
+/* Cells */
+.c-date { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.c-title { max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.c-num { text-align: right; white-space: nowrap; }
+.c-small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.c-mono { font-family: var(--mono); font-size: 11px; text-align: right; white-space: nowrap; font-weight: 600; }
+.c-note { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Diff */
+.diff { color: var(--muted); font-size: 10px; font-weight: normal; }
+
+/* HR classes */
+.hr-ok { color: #2E7D32; font-weight: 600; }
+.hr-mid { color: #B45309; font-weight: 600; }
+.hr-high { color: var(--red); font-weight: 600; }
+
+/* Badges */
+.badge {
+  display: inline-block; padding: 2px 7px; border-radius: 20px;
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+  font-family: 'Barlow Condensed', sans-serif; letter-spacing: .04em;
+}
+/* Category badges */
+.cat-vo2  { background: #EDE9FE; color: #4C1D95; }
+.cat-lt   { background: #FEE2E2; color: #991B1B; }
+.cat-race { background: #FFEDD5; color: #9A3412; border: 1px solid #FBD5B5; }
+.cat-long { background: #DBEAFE; color: #1E40AF; }
+.cat-mlr  { background: #E0F2FE; color: #0369A1; }
+.cat-tempo { background: #FEF3C7; color: #92400E; }
+.cat-ga   { background: #DCFCE7; color: #166534; }
+.cat-rec  { background: #F1F5F9; color: #475569; }
+.cat-easy { background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0; }
+.cat-taper { background: #F5F3FF; color: #6D28D9; }
+.cat-shk  { background: #F0FDF4; color: #15803D; }
+.cat-dbl  { background: #F0FDFA; color: #0F766E; }
+/* Compliance badges */
+.cmp-ok   { background: #DCFCE7; color: #166534; }
+.cmp-hr   { background: #FEF3C7; color: #92400E; }
+.cmp-hard { background: #EDE9FE; color: #5B21B6; }
+.cmp-over { background: #FFF7ED; color: #9A3412; }
+.cmp-off  { background: #FEE2E2; color: #991B1B; }
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--mid);
+  padding: 20px;
+  text-align: center;
+  font-size: 11px; color: var(--muted);
+  max-width: 1400px; margin: 0 auto;
+}
+footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-flag">42K</div>
+    <div class="header-text">
+      <div class="header-subtitle">Race &amp; Training Report</div>
+      <div class="header-title">Sydney Marathon 2024</div>
+      <div class="header-date">15 September 2024 &nbsp;&bull;&nbsp; 17-week build &nbsp;&bull;&nbsp; 13 May &ndash; 14 Sep 2024</div>
+    </div>
+    <div class="header-meta">
+      <div class="hm-stat"><span class="hm-val">3:16:35</span><span class="hm-lbl">Finish time</span></div>
+      <div class="hm-stat"><span class="hm-val">4:36</span><span class="hm-lbl">Avg /km</span></div>
+      <div class="hm-stat"><span class="hm-val">152</span><span class="hm-lbl">Avg HR</span></div>
+      <div class="hm-stat"><span class="hm-val">~1,560</span><span class="hm-lbl">Train km</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+<!-- ═══════════════════════ RACE DAY ═══════════════════════ -->
+<div class="section-title">Race Day &mdash; <span>15 Sep 2024</span></div>
+
+<div class="race-grid">
+  <div class="stat-card"><div class="stat-label">Official time</div><div class="stat-value">3:16:35</div><div class="stat-sub">42.67 km logged</div></div>
+  <div class="stat-card"><div class="stat-label">Average pace</div><div class="stat-value">4:36</div><div class="stat-sub">per kilometre</div></div>
+  <div class="stat-card"><div class="stat-label">Avg heart rate</div><div class="stat-value">152 <span style="font-size:14px">bpm</span></div><div class="stat-sub">Max 168 bpm</div></div>
+  <div class="stat-card"><div class="stat-label">Aero decoupling</div><div class="stat-value">5.8%</div><div class="stat-sub">Cardiac drift</div></div>
+  <div class="stat-card"><div class="stat-label">Elevation</div><div class="stat-value">+260 m</div><div class="stat-sub">&minus;342 m descent</div></div>
+  <div class="stat-card"><div class="stat-label">Cadence</div><div class="stat-value">92 <span style="font-size:14px">spm</span></div><div class="stat-sub">Power 200 W</div></div>
+  <div class="stat-card"><div class="stat-label">Conditions</div><div class="stat-value">14&deg;C</div><div class="stat-sub">52% hum &bull; 29 km/h wind</div></div>
+  <div class="stat-card"><div class="stat-label">RPE (Borg)</div><div class="stat-value">17/20</div><div class="stat-sub">Feeling 5/10</div></div>
+  <div class="stat-card"><div class="stat-label">Shoe</div><div class="stat-value" style="font-size:15px">Metaspeed<br>Sky Paris</div><div class="stat-sub">&nbsp;</div></div>
+</div>
+
+<!-- 5km splits -->
+<div class="section-title" style="margin-top:8px">Race splits <span style="font-size:13px;font-weight:500;color:var(--muted);font-family:Barlow,sans-serif">&mdash; 5 km segments &mdash; amber dashed line = 4:36 target</span></div>
+<div class="splits-grid">
+  <!-- fastest pace among splits = 4:28/km (268 sec), slowest = 4:46 (286 sec). Target = 276 sec -->
+  <div class="split-card"><span class="split-num">km 0&ndash;5</span><div class="split-bar-wrap"><div class="split-bar" style="width:56%;background:#60A5FA"></div></div><span class="split-pace">4:43</span></div>
+  <div class="split-card"><span class="split-num">km 5&ndash;10</span><div class="split-bar-wrap"><div class="split-bar" style="width:52%;background:#2563EB"></div></div><span class="split-pace">4:34</span></div>
+  <div class="split-card"><span class="split-num">km 10&ndash;15</span><div class="split-bar-wrap"><div class="split-bar" style="width:48%;background:#1D4ED8"></div></div><span class="split-pace">4:28</span></div>
+  <div class="split-card"><span class="split-num">km 15&ndash;20</span><div class="split-bar-wrap"><div class="split-bar" style="width:50%;background:#2563EB"></div></div><span class="split-pace">4:31</span></div>
+  <div class="split-card"><span class="split-num">km 20&ndash;25</span><div class="split-bar-wrap"><div class="split-bar" style="width:52%;background:#2563EB"></div></div><span class="split-pace">4:34</span></div>
+  <div class="split-card"><span class="split-num">km 25&ndash;30</span><div class="split-bar-wrap"><div class="split-bar" style="width:54%;background:#60A5FA"></div></div><span class="split-pace">4:37</span></div>
+  <div class="split-card"><span class="split-num">km 30&ndash;35</span><div class="split-bar-wrap"><div class="split-bar" style="width:60%;background:#C8102E"></div></div><span class="split-pace">4:45</span></div>
+  <div class="split-card"><span class="split-num">km 35&ndash;40</span><div class="split-bar-wrap"><div class="split-bar" style="width:56%;background:#F59E0B"></div></div><span class="split-pace">4:41</span></div>
+  <div class="split-card"><span class="split-num">km 40&ndash;fin</span><div class="split-bar-wrap"><div class="split-bar" style="width:51%;background:#2563EB"></div></div><span class="split-pace">4:33</span></div>
+</div>
+
+<!-- Race insights -->
+<div class="section-title">Race analysis</div>
+<div class="insights">
+  <div class="insight pos"><div class="insight-title">&#10003; Strong aerobic control in first half</div><div class="insight-body">Splits 2&ndash;5 (km 5&ndash;25) held 4:28&ndash;4:34/km &mdash; excellent pacing through the bridge and flat sections. Aerobic decoupling of 5.8% on +260&thinsp;m of undulation in 29&thinsp;km/h headwinds is impressive.</div></div>
+  <div class="insight pos"><div class="insight-title">&#10003; Shoe &amp; conditions well managed</div><div class="insight-body">Metaspeed Sky Paris was the right call. Conditions were close to ideal at 14&deg;C. The headwind through Centennial Park was the biggest external variable.</div></div>
+  <div class="insight neg"><div class="insight-title">&#9888; Pacing slump at km 30&ndash;35 (+9 sec/km)</div><div class="insight-body">Split 7 dropped to 4:45 &mdash; your worst of the race. The toilet stop at 30&thinsp;km and cap chase in the headwind (Centennial Park) disrupted rhythm. Pre-race planning could recover ~90 sec.</div></div>
+  <div class="insight neg"><div class="insight-title">&#9888; Conservative km 0&ndash;5, then surged too early</div><div class="insight-body">First 5&thinsp;km at 4:43 was notably slower than km 5&ndash;15. You then ran km 10&ndash;15 at 4:28 &mdash; possibly burning matches before the post-bridge hills started.</div></div>
+  <div class="insight warn"><div class="insight-title">&#9650; Recovery runs too often run hot</div><div class="insight-body">Multiple labelled &ldquo;recovery&rdquo; runs averaged 139&ndash;145&thinsp;bpm &mdash; that&rsquo;s aerobic filler, not recovery. Over the build, this compresses training zones and blunts adaptation.</div></div>
+  <div class="insight warn"><div class="insight-title">&#9650; Limited hill-specific prep for Sydney&rsquo;s course</div><div class="insight-body">Long run elevation was excellent (Jun 28: +1,728&thinsp;m!) but mid-week hill repeats were absent. 2&ndash;3 hill-repeat sessions in the peak block would better arm the quads for Sydney&rsquo;s undulations.</div></div>
+</div>
+
+<!-- ═══════════════════════ TRAINING BUILD ═══════════════════════ -->
+<div class="section-title">Training build &mdash; <span>13 May &ndash; 14 Sep 2024</span></div>
+
+<!-- Weekly volume bars -->
+<div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:16px 20px;margin-bottom:20px">
+  <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Weekly running volume (km) &mdash; Weeks 24&ndash;37</div>
+  <div class="weekly-bars">
+    <!-- Max = 123.2 km (W27). Scale bars proportionally -->
+    <div class="wb" style="height:53%;background:var(--sky);" title="W24 &bull; 65 km"><span class="wb-label">65</span></div>
+    <div class="wb" style="height:84%;background:var(--sky);" title="W25 &bull; 103 km"><span class="wb-label">103</span></div>
+    <div class="wb" style="height:90%;background:var(--sky);" title="W26 &bull; 111 km"><span class="wb-label">111</span></div>
+    <div class="wb" style="height:100%;background:var(--red);" title="W27 &bull; 123 km &mdash; PEAK"><span class="wb-label" style="color:var(--red);font-weight:700">123&nbsp;&#9650;</span></div>
+    <div class="wb" style="height:95%;background:var(--sky);" title="W28 &bull; 117 km"><span class="wb-label">117</span></div>
+    <div class="wb" style="height:82%;background:var(--sky);" title="W29 &bull; 101 km"><span class="wb-label">101</span></div>
+    <div class="wb" style="height:96%;background:var(--sky);" title="W30 &bull; 118 km"><span class="wb-label">118</span></div>
+    <div class="wb" style="height:69%;background:#94A3B8;" title="W31 &bull; 84 km &mdash; dip"><span class="wb-label">84</span></div>
+    <div class="wb" style="height:82%;background:var(--sky);" title="W32 &bull; 101 km"><span class="wb-label">101</span></div>
+    <div class="wb" style="height:87%;background:var(--sky);" title="W33 &bull; 107 km"><span class="wb-label">107</span></div>
+    <div class="wb" style="height:91%;background:var(--sky);" title="W34 &bull; 113 km"><span class="wb-label">113</span></div>
+    <div class="wb" style="height:73%;background:var(--gold);" title="W35 &bull; 90 km &mdash; taper starts"><span class="wb-label">90</span></div>
+    <div class="wb" style="height:63%;background:var(--gold);" title="W36 &bull; 77 km"><span class="wb-label">77</span></div>
+    <div class="wb" style="height:37%;background:var(--gold);" title="W37 &bull; 46 km &mdash; race week"><span class="wb-label">46</span></div>
+  </div>
+  <div class="weekly-axis">
+    <div class="wa-item">W24<br><span style="color:var(--muted);font-size:8px">13 May</span></div>
+    <div class="wa-item">W25</div><div class="wa-item">W26</div>
+    <div class="wa-item" style="color:var(--red);font-weight:700">W27<br><span style="font-size:8px">Peak</span></div>
+    <div class="wa-item">W28</div><div class="wa-item">W29</div><div class="wa-item">W30</div>
+    <div class="wa-item">W31</div><div class="wa-item">W32</div><div class="wa-item">W33</div><div class="wa-item">W34</div>
+    <div class="wa-item" style="color:var(--gold)">W35<br><span style="font-size:8px">Taper</span></div>
+    <div class="wa-item" style="color:var(--gold)">W36</div>
+    <div class="wa-item" style="color:var(--gold)">W37<br><span style="font-size:8px">Race</span></div>
+  </div>
+  <div class="chart-note"><span style="display:inline-block;width:10px;height:10px;background:var(--sky);border-radius:2px;margin-right:5px;vertical-align:middle"></span>Build &nbsp;&nbsp;<span style="display:inline-block;width:10px;height:10px;background:var(--red);border-radius:2px;margin-right:5px;vertical-align:middle"></span>Peak week (123 km) &nbsp;&nbsp;<span style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px;margin-right:5px;vertical-align:middle"></span>Taper</div>
+</div>
+
+<!-- Cross training summary -->
+<div class="cross-grid">
+  <div class="cross-card"><div class="cross-icon">&#127939;</div><div class="cross-label">Running sessions</div><div class="cross-val">101</div></div>
+  <div class="cross-card"><div class="cross-icon">&#127947;</div><div class="cross-label">Strength / gym</div><div class="cross-val">27</div></div>
+  <div class="cross-card"><div class="cross-icon">&#9889;</div><div class="cross-label">HIIT</div><div class="cross-val">8</div></div>
+  <div class="cross-card"><div class="cross-icon">&#129500;</div><div class="cross-label">Yoga</div><div class="cross-val">6</div></div>
+  <div class="cross-card"><div class="cross-icon">&#9971;</div><div class="cross-label">Key workouts</div><div class="cross-val">22</div></div>
+  <div class="cross-card"><div class="cross-icon">&#128200;</div><div class="cross-label">Peak week</div><div class="cross-val">123 km</div></div>
+  <div class="cross-card"><div class="cross-icon">&#128197;</div><div class="cross-label">Longest run</div><div class="cross-val">37 km</div></div>
+  <div class="cross-card"><div class="cross-icon">&#127947;</div><div class="cross-label">On plan rate</div><div class="cross-val">93%</div></div>
+</div>
+
+<!-- ═══════════════════════ TRAINING LOG TABLE ═══════════════════════ -->
+<div class="section-title">Full training log &mdash; <span>101 running sessions</span></div>
+
+<div class="legend">
+  <div class="leg-item"><span class="leg-rect" style="background:#FFDD77;border:1px solid #C69214"></span> Key workout (gold row)</div>
+  <div class="leg-item"><span class="leg-dot" style="background:#2E7D32"></span> HR good</div>
+  <div class="leg-item"><span class="leg-dot" style="background:#B45309"></span> HR borderline</div>
+  <div class="leg-item"><span class="leg-dot" style="background:#C8102E"></span> HR concern</div>
+  <div class="leg-item"><span class="leg-rect" style="background:#EDE9FE"></span> VO2max</div>
+  <div class="leg-item"><span class="leg-rect" style="background:#FEE2E2"></span> LT</div>
+  <div class="leg-item"><span class="leg-rect" style="background:#DBEAFE"></span> Long run</div>
+  <div class="leg-item"><span class="leg-rect" style="background:#E0F2FE"></span> MLR</div>
+  <div class="leg-item"><span class="leg-rect" style="background:#DCFCE7"></span> GA</div>
+  <div class="leg-item"><span class="leg-rect" style="background:#F1F5F9"></span> Recovery</div>
+  <div class="leg-item"><span class="leg-rect" style="background:#FFEDD5"></span> Race</div>
+  <div class="leg-item">RPE: plan/10 &rarr; actual/20 &bull; diff in brackets = vs planned km &bull; &#9733; = key workout</div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Workout</th>
+        <th>Dist</th>
+        <th>Time</th>
+        <th>Avg Pace</th>
+        <th>Pace Range</th>
+        <th>Avg HR</th>
+        <th>Max HR</th>
+        <th>Elev</th>
+        <th>RPE</th>
+        <th>Plan check</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr class="month-hdr"><td colspan="13"><span class="mh-name">June 2024</span><span class="mh-stats">20 sessions &bull; 279&thinsp;km &bull; 4 key workouts</span></td></tr>
+<tr class="run-row"><td class="c-date">06-30</td><td><span class="badge cat-easy">Easy run</span></td><td class="c-title" title="Tempo 5km - indoor">Tempo 5km - indoor</td><td class="c-num">5.0&thinsp;km </td><td class="c-num">31m</td><td class="c-mono">6:17/km</td><td class="c-small">&mdash;</td><td class="c-num hr-ok">127</td><td class="c-num">160</td><td class="c-small">&mdash;</td><td class="c-small">&mdash;</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-30</td><td><span class="badge cat-easy">Easy</span></td><td class="c-title" title="Easy 3km - Indoor">Easy 3km - Indoor</td><td class="c-num">3.1&thinsp;km </td><td class="c-num">22m</td><td class="c-mono">7:08/km</td><td class="c-small">&mdash;</td><td class="c-num hr-ok">121</td><td class="c-num">136</td><td class="c-small">&mdash;</td><td class="c-small">&mdash;</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-29</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 5km - 28/90 RPE 7">Recovery 5km - 28/90 RPE 7</td><td class="c-num">5.0&thinsp;km </td><td class="c-num">30m</td><td class="c-mono">6:04/km</td><td class="c-small">5:47&ndash;6:31</td><td class="c-num hr-ok">121</td><td class="c-num">146</td><td class="c-small">+347/&minus;343m</td><td class="c-small">7/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">06-28</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="Long one 33.7km - 30/82 RPE 8">&#9733;&nbsp;Long one 33.7km - 30/82 RPE 8</td><td class="c-num">33.7&thinsp;km </td><td class="c-num">3h 07m</td><td class="c-mono">5:33/km</td><td class="c-small">5:10&ndash;6:30</td><td class="c-num hr-ok">147</td><td class="c-num">162</td><td class="c-small">+1728/&minus;1839m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-27</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 17.7km - 29/88 RPE 7">MLR 17.7km - 29/88 RPE 7</td><td class="c-num">17.7&thinsp;km </td><td class="c-num">1h 34m</td><td class="c-mono">5:18/km</td><td class="c-small">5:10&ndash;5:36</td><td class="c-num hr-ok">138</td><td class="c-num">148</td><td class="c-small">+815/&minus;809m</td><td class="c-small">7/10&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-26</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 27/92 RPE 6">Recovery 8km - 27/92 RPE 6</td><td class="c-num">8.7&thinsp;km <span class="diff">(+0.7)</span></td><td class="c-num">48m</td><td class="c-mono">5:32/km</td><td class="c-small">5:31&ndash;5:31</td><td class="c-num hr-mid">132</td><td class="c-num">142</td><td class="c-small">+52/&minus;55m</td><td class="c-small">6/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-25</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="MLR 22.5km - 30/82 RPE 7">MLR 22.5km - 30/82 RPE 7</td><td class="c-num">22.5&thinsp;km </td><td class="c-num">2h 02m</td><td class="c-mono">5:26/km</td><td class="c-small">5:17&ndash;5:32</td><td class="c-num hr-ok">144</td><td class="c-num">159</td><td class="c-small">+108/&minus;101m</td><td class="c-small">7/10&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">06-24</td><td><span class="badge cat-lt">LT</span></td><td class="c-title" title="LT 16.1km with 8km at 10k/HM pace - 30/92 RPE 9">&#9733;&nbsp;LT 16.1km with 8km at 10k/HM pace - 30/92 RPE 9</td><td class="c-num">14.7&thinsp;km <span class="diff">(-1.4)</span></td><td class="c-num">1h 11m</td><td class="c-mono">4:54/km</td><td class="c-small">4:46&ndash;5:00</td><td class="c-num hr-ok">149</td><td class="c-num">167</td><td class="c-small">+198/&minus;196m</td><td class="c-small">9/10&rarr;18/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-23</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 29/92 RPE 6">Recovery 8km - 29/92 RPE 6</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">46m</td><td class="c-mono">5:42/km</td><td class="c-small">5:37&ndash;5:55</td><td class="c-num hr-mid">132</td><td class="c-num">154</td><td class="c-small">+78/&minus;67m</td><td class="c-small">6/10&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-22</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="MLR 24.1km - 30/90 RPE 9">MLR 24.1km - 30/90 RPE 9</td><td class="c-num">24.8&thinsp;km <span class="diff">(+0.7)</span></td><td class="c-num">2h 16m</td><td class="c-mono">5:30/km</td><td class="c-small">5:17&ndash;5:47</td><td class="c-num hr-ok">153</td><td class="c-num">166</td><td class="c-small">+258/&minus;293m</td><td class="c-small">9/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-21</td><td><span class="badge cat-ga">GA</span></td><td class="c-title" title="GA 16.1km - 29/92 RPE 8">GA 16.1km - 29/92 RPE 8</td><td class="c-num">16.7&thinsp;km <span class="diff">(+0.6)</span></td><td class="c-num">1h 27m</td><td class="c-mono">5:15/km</td><td class="c-small">5:10&ndash;5:16</td><td class="c-num hr-mid">146</td><td class="c-num">168</td><td class="c-small">+135/&minus;137m</td><td class="c-small">8/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-20</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 19.3km - 29/93R RPE 8">MLR 19.3km - 29/93R RPE 8</td><td class="c-num">19.8&thinsp;km <span class="diff">(+0.5)</span></td><td class="c-num">1h 43m</td><td class="c-mono">5:14/km</td><td class="c-small">&mdash;</td><td class="c-num ">&mdash;</td><td class="c-num">&mdash;</td><td class="c-small">+231/&minus;195m</td><td class="c-small">8/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-19</td><td><span class="badge cat-easy">Easy</span></td><td class="c-title" title="Easy 8km - 30/90 RPE 7">Easy 8km - 30/90 RPE 7</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">45m</td><td class="c-mono">5:36/km</td><td class="c-small">&mdash;</td><td class="c-num hr-ok">145</td><td class="c-num">156</td><td class="c-small">+98/&minus;156m</td><td class="c-small">7/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">06-19</td><td><span class="badge cat-vo2">VO2max</span></td><td class="c-title" title="VO2 Max and lactate testing">&#9733;&nbsp;VO2 Max and lactate testing</td><td class="c-num">7.1&thinsp;km </td><td class="c-num">56m</td><td class="c-mono">7:53/km</td><td class="c-small">6:52&ndash;12:18</td><td class="c-num hr-mid">115</td><td class="c-num">179</td><td class="c-small">&mdash;</td><td class="c-small">&mdash;</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-18</td><td><span class="badge cat-ga">GA</span></td><td class="c-title" title="GA 12.9km w 10 X 100M strides - 29/88 RPE 8">GA 12.9km w 10 X 100M strides - 29/88 RPE 8</td><td class="c-num">13.6&thinsp;km <span class="diff">(+0.7)</span></td><td class="c-num">1h 10m</td><td class="c-mono">5:10/km</td><td class="c-small">3:36&ndash;5:11</td><td class="c-num hr-ok">142</td><td class="c-num">176</td><td class="c-small">+121/&minus;113m</td><td class="c-small">8/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-17</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 5km - 29/89 RPE 7">Recovery 5km - 29/89 RPE 7</td><td class="c-num">5.0&thinsp;km </td><td class="c-num">28m</td><td class="c-mono">5:37/km</td><td class="c-small">5:33&ndash;5:45</td><td class="c-num hr-ok">124</td><td class="c-num">134</td><td class="c-small">+57/&minus;52m</td><td class="c-small">7/10&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">06-16</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="Long Run 29.5km w 16km MP - 27/94R RPE 8">&#9733;&nbsp;Long Run 29.5km w 16km MP - 27/94R RPE 8</td><td class="c-num">29.3&thinsp;km </td><td class="c-num">2h 32m</td><td class="c-mono">5:11/km</td><td class="c-small">5:03&ndash;5:25</td><td class="c-num hr-ok">149</td><td class="c-num">161</td><td class="c-small">+234/&minus;251m</td><td class="c-small">8/10&rarr;16/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-15</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 28/91R RPE 5">Recovery 8km - 28/91R RPE 5</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">45m</td><td class="c-mono">5:32/km</td><td class="c-small">5:25&ndash;6:31</td><td class="c-num hr-mid">139</td><td class="c-num">148</td><td class="c-small">+91/&minus;88m</td><td class="c-small">5/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-14</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 19.5km - 30/90 RPE 8">MLR 19.5km - 30/90 RPE 8</td><td class="c-num">19.5&thinsp;km </td><td class="c-num">1h 45m</td><td class="c-mono">5:24/km</td><td class="c-small">5:19&ndash;5:36</td><td class="c-num hr-mid">148</td><td class="c-num">158</td><td class="c-small">+164/&minus;258m</td><td class="c-small">8/10&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">06-13</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 29/92 RPE 8">Recovery 8km - 29/92 RPE 8</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">46m</td><td class="c-mono">5:44/km</td><td class="c-small">5:40&ndash;6:06</td><td class="c-num hr-mid">133</td><td class="c-num">148</td><td class="c-small">+118/&minus;123m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="month-hdr"><td colspan="13"><span class="mh-name">July 2024</span><span class="mh-stats">33 sessions &bull; 502&thinsp;km &bull; 8 key workouts</span></td></tr>
+<tr class="run-row"><td class="c-date">07-31</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 22.5km - 27/95 RPE 8">MLR 22.5km - 27/95 RPE 8</td><td class="c-num">22.5&thinsp;km </td><td class="c-num">1h 59m</td><td class="c-mono">5:19/km</td><td class="c-small">5:13&ndash;5:31</td><td class="c-num hr-ok">140</td><td class="c-num">162</td><td class="c-small">+389/&minus;392m</td><td class="c-small">8/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-30</td><td><span class="badge cat-vo2">VO2max</span></td><td class="c-title" title="VO₂max 14.5 km w/ 6 x 800m @ 5K race pace; jog 50 to 90% interval time between - 27/93 RPE 8">&#9733;&nbsp;VO₂max 14.5 km w/ 6 x 800m @ 5K race pace; jog 5&hellip;</td><td class="c-num">13.6&thinsp;km <span class="diff">(-0.9)</span></td><td class="c-num">1h 10m</td><td class="c-mono">5:08/km</td><td class="c-small">4:31&ndash;5:52</td><td class="c-num hr-ok">146</td><td class="c-num">168</td><td class="c-small">+80/&minus;75m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-30</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 5km - 28/88 RPE 7">Recovery 5km - 28/88 RPE 7</td><td class="c-num">5.7&thinsp;km <span class="diff">(+0.7)</span></td><td class="c-num">32m</td><td class="c-mono">5:41/km</td><td class="c-small">5:38&ndash;5:38</td><td class="c-num hr-ok">118</td><td class="c-num">127</td><td class="c-small">+202/&minus;195m</td><td class="c-small">7/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-28</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="Long 37km - 26/97 RPE 8">&#9733;&nbsp;Long 37km - 26/97 RPE 8</td><td class="c-num">37.1&thinsp;km </td><td class="c-num">3h 24m</td><td class="c-mono">5:29/km</td><td class="c-small">4:59&ndash;8:03</td><td class="c-num hr-ok">144</td><td class="c-num">163</td><td class="c-small">+1377/&minus;1471m</td><td class="c-small">8/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-27</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 29.5/89 RPE 7">Recovery 8km - 29.5/89 RPE 7</td><td class="c-num">8.2&thinsp;km </td><td class="c-num">45m</td><td class="c-mono">5:36/km</td><td class="c-small">5:31&ndash;5:41</td><td class="c-num hr-ok">128</td><td class="c-num">144</td><td class="c-small">+88/&minus;81m</td><td class="c-small">7/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-26</td><td><span class="badge cat-lt">LT</span></td><td class="c-title" title="LT 19.3km w 11.3@HM pace - 29/88 RPE 8">&#9733;&nbsp;LT 19.3km w 11.3@HM pace - 29/88 RPE 8</td><td class="c-num">19.4&thinsp;km </td><td class="c-num">1h 36m</td><td class="c-mono">4:58/km</td><td class="c-small">4:47&ndash;5:15</td><td class="c-num hr-ok">151</td><td class="c-num">172</td><td class="c-small">+259/&minus;264m</td><td class="c-small">8/10&rarr;17/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-25</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km - 30/82 RPE 7">Recovery 10km - 30/82 RPE 7</td><td class="c-num">10.1&thinsp;km </td><td class="c-num">57m</td><td class="c-mono">5:41/km</td><td class="c-small">5:36&ndash;5:54</td><td class="c-num hr-ok">130</td><td class="c-num">148</td><td class="c-small">+57/&minus;55m</td><td class="c-small">7/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-24</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 18km - 30/80 RPE 8">MLR 18km - 30/80 RPE 8</td><td class="c-num">18.2&thinsp;km </td><td class="c-num">1h 36m</td><td class="c-mono">5:18/km</td><td class="c-small">5:10&ndash;5:24</td><td class="c-num hr-ok">142</td><td class="c-num">156</td><td class="c-small">+198/&minus;202m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-24</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 7km (2) - 30.5/90 RPE 6">Recovery 7km (2) - 30.5/90 RPE 6</td><td class="c-num">7.1&thinsp;km </td><td class="c-num">36m</td><td class="c-mono">5:10/km</td><td class="c-small">&mdash;</td><td class="c-num hr-ok">123</td><td class="c-num">137</td><td class="c-small">+145/&minus;147m</td><td class="c-small">6/10&rarr;10/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-23</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km (1) - 29/87 RPE 4">Recovery 10km (1) - 29/87 RPE 4</td><td class="c-num">10.1&thinsp;km </td><td class="c-num">58m</td><td class="c-mono">5:48/km</td><td class="c-small">5:41&ndash;5:59</td><td class="c-num hr-ok">124</td><td class="c-num">142</td><td class="c-small">+68/&minus;67m</td><td class="c-small">4/10&rarr;9/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-22</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 29/90 RPE 6">Recovery 8km - 29/90 RPE 6</td><td class="c-num">8.2&thinsp;km </td><td class="c-num">45m</td><td class="c-mono">5:31/km</td><td class="c-small">5:10&ndash;5:39</td><td class="c-num hr-ok">130</td><td class="c-num">152</td><td class="c-small">+53/&minus;52m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-21</td><td><span class="badge cat-tempo">Tempo LR</span></td><td class="c-title" title="Tempo at MP 21.1km - 30/90 RPE 8">&#9733;&nbsp;Tempo at MP 21.1km - 30/90 RPE 8</td><td class="c-num">21.2&thinsp;km </td><td class="c-num">1h 42m</td><td class="c-mono">4:49/km</td><td class="c-small">4:41&ndash;4:58</td><td class="c-num hr-ok">150</td><td class="c-num">173</td><td class="c-small">+287/&minus;285m</td><td class="c-small">8/10&rarr;16/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-20</td><td><span class="badge cat-ga">GA</span></td><td class="c-title" title="GA 12.9km with 10x100m strides - 30/92R RPE 8">GA 12.9km with 10x100m strides - 30/92R RPE 8</td><td class="c-num">13.2&thinsp;km <span class="diff">(+0.3)</span></td><td class="c-num">1h 09m</td><td class="c-mono">5:14/km</td><td class="c-small">3:45&ndash;5:18</td><td class="c-num hr-ok">143</td><td class="c-num">171</td><td class="c-small">+64/&minus;60m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-19</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 17.5km - 28/92R RPE 8">MLR 17.5km - 28/92R RPE 8</td><td class="c-num">17.8&thinsp;km <span class="diff">(+0.3)</span></td><td class="c-num">1h 37m</td><td class="c-mono">5:27/km</td><td class="c-small">5:25&ndash;5:25</td><td class="c-num hr-ok">145</td><td class="c-num">159</td><td class="c-small">+151/&minus;135m</td><td class="c-small">8/10&rarr;17/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-18</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10+1km - 27/94 RPE 6">Recovery 10+1km - 27/94 RPE 6</td><td class="c-num">11.3&thinsp;km <span class="diff">(+10.3)</span></td><td class="c-num">56m</td><td class="c-mono">5:00/km</td><td class="c-small">4:51&ndash;5:01</td><td class="c-num hr-mid">139</td><td class="c-num">156</td><td class="c-small">+183/&minus;186m</td><td class="c-small">6/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-17</td><td><span class="badge cat-vo2">VO2max</span></td><td class="c-title" title="VO₂max 14.5 km w/ 6 x 800m - 27/92R RPE 8">&#9733;&nbsp;VO₂max 14.5 km w/ 6 x 800m - 27/92R RPE 8</td><td class="c-num">14.7&thinsp;km </td><td class="c-num">1h 13m</td><td class="c-mono">5:01/km</td><td class="c-small">4:23&ndash;5:27</td><td class="c-num hr-mid">144</td><td class="c-num">164</td><td class="c-small">+81/&minus;86m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-16</td><td><span class="badge cat-ga">GA</span></td><td class="c-title" title="GA 14.5km - 27/94 RPE 6">GA 14.5km - 27/94 RPE 6</td><td class="c-num">14.7&thinsp;km </td><td class="c-num">1h 17m</td><td class="c-mono">5:16/km</td><td class="c-small">5:09&ndash;5:31</td><td class="c-num hr-ok">137</td><td class="c-num">149</td><td class="c-small">+465/&minus;463m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-15</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 28/92 RPE 5">Recovery 8km - 28/92 RPE 5</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">47m</td><td class="c-mono">5:48/km</td><td class="c-small">5:38&ndash;6:25</td><td class="c-num hr-ok">123</td><td class="c-num">137</td><td class="c-small">+60/&minus;55m</td><td class="c-small">5/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-14</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="MP run 25.7 km w/ 19.3 km @ MP - 30/80 RPE 8">&#9733;&nbsp;MP run 25.7 km w/ 19.3 km @ MP - 30/80 RPE 8</td><td class="c-num">26.2&thinsp;km <span class="diff">(+0.5)</span></td><td class="c-num">2h 11m</td><td class="c-mono">5:00/km</td><td class="c-small">4:55&ndash;5:15</td><td class="c-num hr-ok">150</td><td class="c-num">168</td><td class="c-small">+403/&minus;484m</td><td class="c-small">8/10&rarr;16/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-13</td><td><span class="badge cat-ga">GA</span></td><td class="c-title" title="GA 11.3km w/ 6x100m strides - 29/86R RPE 8">GA 11.3km w/ 6x100m strides - 29/86R RPE 8</td><td class="c-num">12.9&thinsp;km <span class="diff">(+1.6)</span></td><td class="c-num">1h 06m</td><td class="c-mono">5:10/km</td><td class="c-small">3:51&ndash;5:08</td><td class="c-num hr-ok">144</td><td class="c-num">165</td><td class="c-small">+300/&minus;392m</td><td class="c-small">8/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-12</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 20km - 29/90R RPE 7">MLR 20km - 29/90R RPE 7</td><td class="c-num">20.1&thinsp;km </td><td class="c-num">1h 46m</td><td class="c-mono">5:17/km</td><td class="c-small">5:14&ndash;5:21</td><td class="c-num hr-ok">144</td><td class="c-num">159</td><td class="c-small">+289/&minus;394m</td><td class="c-small">7/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-11</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km - 29/84 RPE 6">Recovery 10km - 29/84 RPE 6</td><td class="c-num">10.1&thinsp;km </td><td class="c-num">55m</td><td class="c-mono">5:30/km</td><td class="c-small">&mdash;</td><td class="c-num hr-mid">136</td><td class="c-num">147</td><td class="c-small">+61/&minus;62m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-10</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 24km - 29/82R RPE 7">MLR 24km - 29/82R RPE 7</td><td class="c-num">24.0&thinsp;km </td><td class="c-num">2h 05m</td><td class="c-mono">5:12/km</td><td class="c-small">4:59&ndash;5:20</td><td class="c-num hr-ok">143</td><td class="c-num">165</td><td class="c-small">+480/&minus;491m</td><td class="c-small">7/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-09</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 5km - Indoor RPE 8">Recovery 5km - Indoor RPE 8</td><td class="c-num">5.6&thinsp;km <span class="diff">(+0.6)</span></td><td class="c-num">30m</td><td class="c-mono">5:32/km</td><td class="c-small">4:50&ndash;6:15</td><td class="c-num hr-mid">131</td><td class="c-num">152</td><td class="c-small">+58/&minus;0m</td><td class="c-small">8/10&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-09</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 13km - 29/81 RPE 7">Recovery 13km - 29/81 RPE 7</td><td class="c-num">13.0&thinsp;km </td><td class="c-num">1h 09m</td><td class="c-mono">5:19/km</td><td class="c-small">5:15&ndash;5:47</td><td class="c-num hr-high">143</td><td class="c-num">160</td><td class="c-small">+241/&minus;212m</td><td class="c-small">7/10&rarr;?</td><td><span class="badge cmp-hr">&#9888; HR</span></td><td class="c-small c-note" title="HR 143 too high for recovery (>140)">HR 143 too high for recovery (>140)</td></tr>
+<tr class="run-row"><td class="c-date">07-08</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 5km - 30/83 RPE 7">Recovery 5km - 30/83 RPE 7</td><td class="c-num">5.4&thinsp;km <span class="diff">(+0.4)</span></td><td class="c-num">33m</td><td class="c-mono">6:09/km</td><td class="c-small">5:59&ndash;6:15</td><td class="c-num hr-ok">118</td><td class="c-num">130</td><td class="c-small">+32/&minus;30m</td><td class="c-small">7/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-07</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="Long run 32.2km - 31/80 RPE 9">&#9733;&nbsp;Long run 32.2km - 31/80 RPE 9</td><td class="c-num">32.6&thinsp;km <span class="diff">(+0.4)</span></td><td class="c-num">3h 07m</td><td class="c-mono">5:45/km</td><td class="c-small">5:43&ndash;5:43</td><td class="c-num hr-ok">147</td><td class="c-num">170</td><td class="c-small">+893/&minus;895m</td><td class="c-small">9/10&rarr;19/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-06</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km - 30/82 RPE 7">Recovery 10km - 30/82 RPE 7</td><td class="c-num">10.0&thinsp;km </td><td class="c-num">57m</td><td class="c-mono">5:43/km</td><td class="c-small">5:28&ndash;6:08</td><td class="c-num hr-mid">134</td><td class="c-num">150</td><td class="c-small">+175/&minus;167m</td><td class="c-small">7/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">07-05</td><td><span class="badge cat-lt">LT</span></td><td class="c-title" title="LT 18km - 29/82 RPE 8">&#9733;&nbsp;LT 18km - 29/82 RPE 8</td><td class="c-num">18.0&thinsp;km </td><td class="c-num">1h 30m</td><td class="c-mono">5:01/km</td><td class="c-small">4:57&ndash;5:10</td><td class="c-num hr-ok">149</td><td class="c-num">167</td><td class="c-small">+642/&minus;635m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-04</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 30/83R RPE 5">Recovery 8km - 30/83R RPE 5</td><td class="c-num">8.5&thinsp;km <span class="diff">(+0.5)</span></td><td class="c-num">45m</td><td class="c-mono">5:20/km</td><td class="c-small">5:15&ndash;5:35</td><td class="c-num hr-mid">132</td><td class="c-num">145</td><td class="c-small">+126/&minus;130m</td><td class="c-small">5/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-03</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 22.5km - 28/75 RPE 6">MLR 22.5km - 28/75 RPE 6</td><td class="c-num">22.5&thinsp;km </td><td class="c-num">2h 02m</td><td class="c-mono">5:26/km</td><td class="c-small">5:13&ndash;6:21</td><td class="c-num hr-ok">137</td><td class="c-num">155</td><td class="c-small">+147/&minus;151m</td><td class="c-small">6/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-02</td><td><span class="badge cat-easy">Easy</span></td><td class="c-title" title="Easy 16km - 29/80 RPE 7">Easy 16km - 29/80 RPE 7</td><td class="c-num">16.6&thinsp;km <span class="diff">(+0.6)</span></td><td class="c-num">1h 30m</td><td class="c-mono">5:26/km</td><td class="c-small">5:23&ndash;5:29</td><td class="c-num hr-ok">138</td><td class="c-num">157</td><td class="c-small">+104/&minus;105m</td><td class="c-small">7/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">07-01</td><td><span class="badge cat-easy">Easy</span></td><td class="c-title" title="Easy 15km - 27/82 RPE 6">Easy 15km - 27/82 RPE 6</td><td class="c-num">15.0&thinsp;km </td><td class="c-num">1h 17m</td><td class="c-mono">5:09/km</td><td class="c-small">5:07&ndash;5:11</td><td class="c-num hr-ok">145</td><td class="c-num">162</td><td class="c-small">+108/&minus;106m</td><td class="c-small">6/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="month-hdr"><td colspan="13"><span class="mh-name">August 2024</span><span class="mh-stats">34 sessions &bull; 426&thinsp;km &bull; 8 key workouts</span></td></tr>
+<tr class="run-row key-row"><td class="c-date">08-31</td><td><span class="badge cat-race">Race</span></td><td class="c-title" title="Tune up 10km - 29/92 RPE 9">&#9733;&nbsp;Tune up 10km - 29/92 RPE 9</td><td class="c-num">10.1&thinsp;km </td><td class="c-num">46m</td><td class="c-mono">4:34/km</td><td class="c-small">4:29&ndash;4:42</td><td class="c-num hr-ok">167</td><td class="c-num">176</td><td class="c-small">+63/&minus;60m</td><td class="c-small">9/10&rarr;18/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-31</td><td><span class="badge cat-easy">Easy run</span></td><td class="c-title" title=""></td><td class="c-num">1.9&thinsp;km </td><td class="c-num">10m</td><td class="c-mono">5:24/km</td><td class="c-small">5:21&ndash;5:28</td><td class="c-num hr-ok">130</td><td class="c-num">143</td><td class="c-small">+4/&minus;10m</td><td class="c-small">&mdash;</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-30</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 28/95 RPE 8">Recovery 8km - 28/95 RPE 8</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">46m</td><td class="c-mono">5:43/km</td><td class="c-small">5:21&ndash;5:59</td><td class="c-num hr-mid">134</td><td class="c-num">154</td><td class="c-small">+61/&minus;68m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-29</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km w/ 6x100m strides - 28/85 RPE 7">Recovery 10km w/ 6x100m strides - 28/85 RPE 7</td><td class="c-num">10.1&thinsp;km </td><td class="c-num">54m</td><td class="c-mono">5:28/km</td><td class="c-small">3:18&ndash;5:34</td><td class="c-num hr-mid">139</td><td class="c-num">169</td><td class="c-small">+113/&minus;111m</td><td class="c-small">7/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-28</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 17.9km - 29/90 RPE 7">MLR 17.9km - 29/90 RPE 7</td><td class="c-num">17.9&thinsp;km </td><td class="c-num">1h 36m</td><td class="c-mono">5:22/km</td><td class="c-small">5:18&ndash;5:26</td><td class="c-num hr-ok">142</td><td class="c-num">160</td><td class="c-small">+263/&minus;264m</td><td class="c-small">7/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-27</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 11.3km w 8x100m strides - 28/88 RPE 6">Recovery 11.3km w 8x100m strides - 28/88 RPE 6</td><td class="c-num">11.6&thinsp;km </td><td class="c-num">1h 03m</td><td class="c-mono">5:29/km</td><td class="c-small">&mdash;</td><td class="c-num hr-mid">132</td><td class="c-num">163</td><td class="c-small">+103/&minus;106m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-26</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 3km - 28/86 RPE 4">Recovery 3km - 28/86 RPE 4</td><td class="c-num">3.0&thinsp;km </td><td class="c-num">19m</td><td class="c-mono">6:23/km</td><td class="c-small">6:22&ndash;6:23</td><td class="c-num hr-ok">110</td><td class="c-num">117</td><td class="c-small">+54/&minus;52m</td><td class="c-small">4/10&rarr;8/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">08-25</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="LR 30km - 29/84 RPE 7">&#9733;&nbsp;LR 30km - 29/84 RPE 7</td><td class="c-num">30.1&thinsp;km </td><td class="c-num">2h 46m</td><td class="c-mono">5:32/km</td><td class="c-small">5:19&ndash;5:36</td><td class="c-num hr-ok">138</td><td class="c-num">156</td><td class="c-small">+642/&minus;743m</td><td class="c-small">7/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-24</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 30/90 RPE 7">Recovery 8km - 30/90 RPE 7</td><td class="c-num">8.2&thinsp;km </td><td class="c-num">46m</td><td class="c-mono">5:44/km</td><td class="c-small">5:10&ndash;6:33</td><td class="c-num hr-ok">129</td><td class="c-num">146</td><td class="c-small">+538/&minus;538m</td><td class="c-small">7/10&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-23</td><td><span class="badge cat-ga">GA</span></td><td class="c-title" title="GA 12.9km w 8x100 strides - 29/89 RPE 8">GA 12.9km w 8x100 strides - 29/89 RPE 8</td><td class="c-num">13.1&thinsp;km </td><td class="c-num">1h 12m</td><td class="c-mono">5:33/km</td><td class="c-small">4:10&ndash;5:50</td><td class="c-num hr-ok">133</td><td class="c-num">161</td><td class="c-small">+131/&minus;139m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-22</td><td><span class="badge cat-tempo">Tempo LR</span></td><td class="c-title" title="Tempo MLR 22.5km - 27.8/92 RPE 9">Tempo MLR 22.5km - 27.8/92 RPE 9</td><td class="c-num">22.6&thinsp;km </td><td class="c-num">1h 49m</td><td class="c-mono">4:49/km</td><td class="c-small">4:41&ndash;4:55</td><td class="c-num hr-ok">149</td><td class="c-num">162</td><td class="c-small">+328/&minus;326m</td><td class="c-small">9/10&rarr;18/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">08-21</td><td><span class="badge cat-vo2">VO2max</span></td><td class="c-title" title="VO₂max 12 km w/ 5 x 1,200m @ 5K - 27/92 RPE 8">&#9733;&nbsp;VO₂max 12 km w/ 5 x 1,200m @ 5K - 27/92 RPE 8</td><td class="c-num">12.4&thinsp;km <span class="diff">(+0.4)</span></td><td class="c-num">1h 04m</td><td class="c-mono">5:11/km</td><td class="c-small">4:45&ndash;5:25</td><td class="c-num hr-ok">147</td><td class="c-num">165</td><td class="c-small">+116/&minus;107m</td><td class="c-small">8/10&rarr;17/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-21</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Double Recovery 7km - 28/92 RPE 8">Double Recovery 7km - 28/92 RPE 8</td><td class="c-num">7.2&thinsp;km </td><td class="c-num">36m</td><td class="c-mono">5:03/km</td><td class="c-small">4:44&ndash;5:24</td><td class="c-num hr-mid">131</td><td class="c-num">158</td><td class="c-small">+147/&minus;148m</td><td class="c-small">8/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-20</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Double Recovery 10km - 27/92 RPE 6">Double Recovery 10km - 27/92 RPE 6</td><td class="c-num">10.5&thinsp;km <span class="diff">(+0.5)</span></td><td class="c-num">56m</td><td class="c-mono">5:19/km</td><td class="c-small">5:19&ndash;5:19</td><td class="c-num hr-mid">133</td><td class="c-num">146</td><td class="c-small">+88/&minus;84m</td><td class="c-small">6/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-19</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 28/90 RPE 7">Recovery 8km - 28/90 RPE 7</td><td class="c-num">8.5&thinsp;km <span class="diff">(+0.5)</span></td><td class="c-num">48m</td><td class="c-mono">5:42/km</td><td class="c-small">5:33&ndash;6:01</td><td class="c-num hr-ok">122</td><td class="c-num">139</td><td class="c-small">+194/&minus;190m</td><td class="c-small">7/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">08-18</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="LR 27.4km - 28/92 RPE 8">&#9733;&nbsp;LR 27.4km - 28/92 RPE 8</td><td class="c-num">27.5&thinsp;km </td><td class="c-num">2h 21m</td><td class="c-mono">5:08/km</td><td class="c-small">4:54&ndash;5:11</td><td class="c-num hr-ok">145</td><td class="c-num">167</td><td class="c-small">+481/&minus;480m</td><td class="c-small">8/10&rarr;16/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-17</td><td><span class="badge cat-easy">Easy run</span></td><td class="c-title" title="Slow cool down after 10km race">Slow cool down after 10km race</td><td class="c-num">1.3&thinsp;km <span class="diff">(-8.7)</span></td><td class="c-num">7m</td><td class="c-mono">6:02/km</td><td class="c-small">&mdash;</td><td class="c-num hr-ok">131</td><td class="c-num">157</td><td class="c-small">+17/&minus;22m</td><td class="c-small">&mdash;</td><td><span class="badge cmp-off">&#10007; Off</span></td><td class="c-small c-note" title="Short by 8.7km">Short by 8.7km</td></tr>
+<tr class="run-row key-row"><td class="c-date">08-17</td><td><span class="badge cat-race">Race</span></td><td class="c-title" title="8K-15K tune-up race 10km - 26/97R RPE 7">&#9733;&nbsp;8K-15K tune-up race 10km - 26/97R RPE 7</td><td class="c-num">12.2&thinsp;km <span class="diff">(+2.2)</span></td><td class="c-num">58m</td><td class="c-mono">4:51/km</td><td class="c-small">4:45&ndash;4:45</td><td class="c-num hr-ok">148</td><td class="c-num">167</td><td class="c-small">+102/&minus;97m</td><td class="c-small">7/10&rarr;15/20</td><td><span class="badge cmp-over">+ dist</span></td><td class="c-small c-note" title="+2.2km vs plan">+2.2km vs plan</td></tr>
+<tr class="run-row"><td class="c-date">08-16</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 26/92 RPE4">Recovery 8km - 26/92 RPE4</td><td class="c-num">8.5&thinsp;km <span class="diff">(+0.5)</span></td><td class="c-num">46m</td><td class="c-mono">5:28/km</td><td class="c-small">5:19&ndash;5:43</td><td class="c-num hr-ok">122</td><td class="c-num">134</td><td class="c-small">+146/&minus;152m</td><td class="c-small">4/10&rarr;8/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-15</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km w/ 6x100m strides - 28/90 RPE 6">Recovery 10km w/ 6x100m strides - 28/90 RPE 6</td><td class="c-num">10.7&thinsp;km <span class="diff">(+0.7)</span></td><td class="c-num">1h 02m</td><td class="c-mono">5:49/km</td><td class="c-small">4:05&ndash;5:54</td><td class="c-num hr-ok">126</td><td class="c-num">160</td><td class="c-small">+80/&minus;79m</td><td class="c-small">6/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-14</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 22.5km - 29/90 RPE 8">MLR 22.5km - 29/90 RPE 8</td><td class="c-num">22.6&thinsp;km </td><td class="c-num">2h 03m</td><td class="c-mono">5:28/km</td><td class="c-small">5:25&ndash;5:32</td><td class="c-num hr-ok">135</td><td class="c-num">155</td><td class="c-small">+423/&minus;407m</td><td class="c-small">8/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">08-13</td><td><span class="badge cat-vo2">VO2max</span></td><td class="c-title" title="VO₂max 14.5 km w/ 5 x 600m @ 5K pace">&#9733;&nbsp;VO₂max 14.5 km w/ 5 x 600m @ 5K pace</td><td class="c-num">14.4&thinsp;km </td><td class="c-num">1h 17m</td><td class="c-mono">5:23/km</td><td class="c-small">4:41&ndash;5:40</td><td class="c-num hr-mid">137</td><td class="c-num">163</td><td class="c-small">+230/&minus;235m</td><td class="c-small">?&rarr;14/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-12</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km - 29/90 RPE 4">Recovery 10km - 29/90 RPE 4</td><td class="c-num">10.1&thinsp;km </td><td class="c-num">1h 01m</td><td class="c-mono">6:06/km</td><td class="c-small">5:57&ndash;6:21</td><td class="c-num hr-ok">118</td><td class="c-num">132</td><td class="c-small">+87/&minus;86m</td><td class="c-small">4/10&rarr;8/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">08-11</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="Long 24km w 16km at goal MP - 30/87 RPE 9">&#9733;&nbsp;Long 24km w 16km at goal MP - 30/87 RPE 9</td><td class="c-num">24.0&thinsp;km </td><td class="c-num">1h 59m</td><td class="c-mono">4:59/km</td><td class="c-small">4:50&ndash;5:12</td><td class="c-num hr-high">156</td><td class="c-num">174</td><td class="c-small">+327/&minus;329m</td><td class="c-small">9/10&rarr;16/20</td><td><span class="badge cmp-hr">&#9888; HR</span></td><td class="c-small c-note" title="HR 156 high">HR 156 high</td></tr>
+<tr class="run-row"><td class="c-date">08-10</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km - 30/87 RPE 8">Recovery 10km - 30/87 RPE 8</td><td class="c-num">10.1&thinsp;km </td><td class="c-num">54m</td><td class="c-mono">5:28/km</td><td class="c-small">5:16&ndash;5:48</td><td class="c-num hr-mid">139</td><td class="c-num">153</td><td class="c-small">+89/&minus;89m</td><td class="c-small">8/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-09</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="GA MLR 16km - 29/84 RPE 6">GA MLR 16km - 29/84 RPE 6</td><td class="c-num">16.1&thinsp;km </td><td class="c-num">1h 25m</td><td class="c-mono">5:18/km</td><td class="c-small">&mdash;</td><td class="c-num hr-ok">136</td><td class="c-num">151</td><td class="c-small">+307/&minus;301m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-08</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km - 29/84 RPE 6">Recovery 10km - 29/84 RPE 6</td><td class="c-num">10.2&thinsp;km </td><td class="c-num">58m</td><td class="c-mono">5:45/km</td><td class="c-small">5:37&ndash;5:59</td><td class="c-num hr-mid">131</td><td class="c-num">145</td><td class="c-small">+205/&minus;206m</td><td class="c-small">6/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-07</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 16.1km - 30/84 RPE 7">MLR 16.1km - 30/84 RPE 7</td><td class="c-num">16.0&thinsp;km </td><td class="c-num">1h 27m</td><td class="c-mono">5:27/km</td><td class="c-small">5:11&ndash;5:50</td><td class="c-num hr-ok">139</td><td class="c-num">150</td><td class="c-small">+171/&minus;166m</td><td class="c-small">7/10&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">08-06</td><td><span class="badge cat-vo2">VO2max</span></td><td class="c-title" title="VO₂max 16.1 km w/ 6 x 1,000m @ 5K pace - 30/86 RPE 8/10">&#9733;&nbsp;VO₂max 16.1 km w/ 6 x 1,000m @ 5K pace - 30/86 R&hellip;</td><td class="c-num">16.3&thinsp;km </td><td class="c-num">1h 23m</td><td class="c-mono">5:09/km</td><td class="c-small">4:38&ndash;5:22</td><td class="c-num hr-ok">150</td><td class="c-num">175</td><td class="c-small">+288/&minus;291m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-05</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 29/90 RPE 6">Recovery 8km - 29/90 RPE 6</td><td class="c-num">8.4&thinsp;km <span class="diff">(+0.4)</span></td><td class="c-num">44m</td><td class="c-mono">5:16/km</td><td class="c-small">5:12&ndash;5:26</td><td class="c-num hr-mid">139</td><td class="c-num">156</td><td class="c-small">+147/&minus;155m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-04</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 15km - 29/85 RPE 8">Recovery 15km - 29/85 RPE 8</td><td class="c-num">15.1&thinsp;km </td><td class="c-num">1h 25m</td><td class="c-mono">5:40/km</td><td class="c-small">5:19&ndash;5:53</td><td class="c-num hr-mid">137</td><td class="c-num">156</td><td class="c-small">+170/&minus;164m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-03</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Super Recovery 13km - 29/90 RPE 7">Super Recovery 13km - 29/90 RPE 7</td><td class="c-num">13.0&thinsp;km </td><td class="c-num">1h 10m</td><td class="c-mono">5:26/km</td><td class="c-small">5:23&ndash;5:25</td><td class="c-num hr-mid">134</td><td class="c-num">148</td><td class="c-small">+229/&minus;227m</td><td class="c-small">7/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">08-02</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 1.3km - 28/88 RPE 3">Recovery 1.3km - 28/88 RPE 3</td><td class="c-num">1.3&thinsp;km </td><td class="c-num">8m</td><td class="c-mono">6:09/km</td><td class="c-small">&mdash;</td><td class="c-num hr-ok">111</td><td class="c-num">118</td><td class="c-small">+21/&minus;36m</td><td class="c-small">3/10&rarr;9/20</td><td><span class="badge cmp-hard">&uarr; RPE</span></td><td class="c-small c-note" title="Harder than planned">Harder than planned</td></tr>
+<tr class="run-row"><td class="c-date">08-01</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 13km with 6x100m strides - 29/90 RPE 8">Recovery 13km with 6x100m strides - 29/90 RPE 8</td><td class="c-num">13.1&thinsp;km </td><td class="c-num">1h 12m</td><td class="c-mono">5:32/km</td><td class="c-small">3:18&ndash;5:36</td><td class="c-num hr-mid">138</td><td class="c-num">175</td><td class="c-small">+99/&minus;96m</td><td class="c-small">8/10&rarr;15/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="month-hdr"><td colspan="13"><span class="mh-name">September 2024 &mdash; Taper</span><span class="mh-stats">14 sessions &bull; 150&thinsp;km &bull; 2 key workouts</span></td></tr>
+<tr class="run-row"><td class="c-date">09-14</td><td><span class="badge cat-shk">Shakeout</span></td><td class="c-title" title="Shakeout 4km - 21/50 RPE 4">Shakeout 4km - 21/50 RPE 4</td><td class="c-num">4.1&thinsp;km </td><td class="c-num">24m</td><td class="c-mono">5:55/km</td><td class="c-small">5:17&ndash;6:35</td><td class="c-num hr-ok">124</td><td class="c-num">142</td><td class="c-small">+501/&minus;550m</td><td class="c-small">4/10&rarr;11/20</td><td><span class="badge cmp-hard">&uarr; RPE</span></td><td class="c-small c-note" title="Harder than planned">Harder than planned</td></tr>
+<tr class="run-row"><td class="c-date">09-13</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km w 6x100m strides">Recovery 8km w 6x100m strides</td><td class="c-num">8.0&thinsp;km </td><td class="c-num">40m</td><td class="c-mono">5:05/km</td><td class="c-small">3:50&ndash;5:26</td><td class="c-num hr-mid">140</td><td class="c-num">166</td><td class="c-small">+60/&minus;56m</td><td class="c-small">?&rarr;13/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-12</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 11/52 RPE 6">Recovery 8km - 11/52 RPE 6</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">41m</td><td class="c-mono">5:06/km</td><td class="c-small">4:52&ndash;5:17</td><td class="c-num hr-mid">139</td><td class="c-num">156</td><td class="c-small">+75/&minus;73m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-11</td><td><span class="badge cat-taper">Taper</span></td><td class="c-title" title="Dress rehearsal 8km - 17/62 RPE 6">Dress rehearsal 8km - 17/62 RPE 6</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">38m</td><td class="c-mono">4:49/km</td><td class="c-small">4:39&ndash;5:12</td><td class="c-num hr-high">141</td><td class="c-num">163</td><td class="c-small">+72/&minus;72m</td><td class="c-small">6/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-10</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 12km - 8/82 RPE 5">Recovery 12km - 8/82 RPE 5</td><td class="c-num">12.0&thinsp;km </td><td class="c-num">1h 03m</td><td class="c-mono">5:16/km</td><td class="c-small">5:07&ndash;5:32</td><td class="c-num hr-mid">132</td><td class="c-num">155</td><td class="c-small">+92/&minus;89m</td><td class="c-small">5/10&rarr;10/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-09</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 5km - 10/72 RPE 5">Recovery 5km - 10/72 RPE 5</td><td class="c-num">5.3&thinsp;km <span class="diff">(+0.3)</span></td><td class="c-num">28m</td><td class="c-mono">5:21/km</td><td class="c-small">5:10&ndash;5:38</td><td class="c-num hr-ok">129</td><td class="c-num">146</td><td class="c-small">+64/&minus;61m</td><td class="c-small">5/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-08</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 10km with 8x100m strides - 13/62 RPE 6">Recovery 10km with 8x100m strides - 13/62 RPE 6</td><td class="c-num">11.1&thinsp;km <span class="diff">(+1.1)</span></td><td class="c-num">55m</td><td class="c-mono">4:58/km</td><td class="c-small">3:57&ndash;5:01</td><td class="c-num ">&mdash;</td><td class="c-num">&mdash;</td><td class="c-small">+100/&minus;121m</td><td class="c-small">6/10&rarr;?</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-07</td><td><span class="badge cat-mlr">MLR</span></td><td class="c-title" title="MLR 21.2km - 29/90 RPE 8">MLR 21.2km - 29/90 RPE 8</td><td class="c-num">21.3&thinsp;km </td><td class="c-num">1h 51m</td><td class="c-mono">5:12/km</td><td class="c-small">5:03&ndash;6:03</td><td class="c-num hr-high">154</td><td class="c-num">173</td><td class="c-small">+443/&minus;485m</td><td class="c-small">8/10&rarr;?</td><td><span class="badge cmp-hr">&#9888; HR</span></td><td class="c-small c-note" title="HR 154 elevated">HR 154 elevated</td></tr>
+<tr class="run-row"><td class="c-date">09-06</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 8km - 27/91 T8 RPE 6">Recovery 8km - 27/91 T8 RPE 6</td><td class="c-num">8.1&thinsp;km </td><td class="c-num">46m</td><td class="c-mono">5:44/km</td><td class="c-small">4:44&ndash;6:12</td><td class="c-num hr-ok">126</td><td class="c-num">155</td><td class="c-small">+376/&minus;366m</td><td class="c-small">6/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">09-05</td><td><span class="badge cat-vo2">VO2max</span></td><td class="c-title" title="VO₂max 12.9 km w/ 3 x 1,600m @ 5K RP - 30/80">&#9733;&nbsp;VO₂max 12.9 km w/ 3 x 1,600m @ 5K RP - 30/80</td><td class="c-num">13.0&thinsp;km </td><td class="c-num">1h 00m</td><td class="c-mono">4:40/km</td><td class="c-small">4:07&ndash;5:10</td><td class="c-num hr-ok">153</td><td class="c-num">174</td><td class="c-small">+191/&minus;189m</td><td class="c-small">?&rarr;17/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-04</td><td><span class="badge cat-easy">Easy</span></td><td class="c-title" title="Easy 7km - 28/86 RPE 6">Easy 7km - 28/86 RPE 6</td><td class="c-num">7.3&thinsp;km <span class="diff">(+0.3)</span></td><td class="c-num">40m</td><td class="c-mono">5:28/km</td><td class="c-small">5:27&ndash;5:55</td><td class="c-num hr-ok">126</td><td class="c-num">140</td><td class="c-small">+44/&minus;45m</td><td class="c-small">6/10&rarr;11/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-03</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery + Speed 11.3km w/ 8x100m strides - 28/86 RPE 6">Recovery + Speed 11.3km w/ 8x100m strides - 28/8&hellip;</td><td class="c-num">11.4&thinsp;km </td><td class="c-num">1h 02m</td><td class="c-mono">5:30/km</td><td class="c-small">4:14&ndash;5:49</td><td class="c-num hr-ok">129</td><td class="c-num">153</td><td class="c-small">+255/&minus;252m</td><td class="c-small">6/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row"><td class="c-date">09-02</td><td><span class="badge cat-rec">Recovery</span></td><td class="c-title" title="Recovery 5km - 27.5/90 RPE 6">Recovery 5km - 27.5/90 RPE 6</td><td class="c-num">5.4&thinsp;km <span class="diff">(+0.4)</span></td><td class="c-num">31m</td><td class="c-mono">5:53/km</td><td class="c-small">5:52&ndash;6:02</td><td class="c-num hr-ok">119</td><td class="c-num">133</td><td class="c-small">+56/&minus;52m</td><td class="c-small">6/10&rarr;12/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+<tr class="run-row key-row"><td class="c-date">09-01</td><td><span class="badge cat-long">Long run</span></td><td class="c-title" title="LR 27.3km - 28/94…30/86 RPE 7">&#9733;&nbsp;LR 27.3km - 28/94…30/86 RPE 7</td><td class="c-num">27.3&thinsp;km </td><td class="c-num">2h 35m</td><td class="c-mono">5:41/km</td><td class="c-small">5:31&ndash;6:13</td><td class="c-num hr-ok">142</td><td class="c-num">162</td><td class="c-small">+714/&minus;853m</td><td class="c-small">7/10&rarr;16/20</td><td><span class="badge cmp-ok">&#10003; On plan</span></td><td class="c-small c-note" title="All good">All good</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- .page -->
+
+<footer>
+  <strong>Sydney Marathon 2024 &mdash; Race &amp; Training Report</strong><br>
+  Data sourced from Runalyze &bull; 101 running sessions &bull; 13 May &ndash; 15 September 2024 &bull; Generated May 2026
+</footer>
+
+</body>
+</html>

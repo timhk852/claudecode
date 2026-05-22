@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melbourne Marathon 2025 — Race Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#FF5F00;--navy:#111111;--sky:#00AEEF;--gold:#FFCC00;
+  --bg:#F8F9FA;--card:#FFFFFF;--text:#1A1A2E;--muted:#6B7280;
+  --border:#E5E7EB;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+/* HEADER */
+.hero{background:linear-gradient(135deg,#111111 0%,#1A1A2E 55%,var(--primary) 100%);color:#fff;padding:48px 32px 36px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:rgba(255,255,255,.05);border-radius:50%}
+.hero-flag{font-size:3rem;margin-bottom:8px}
+.hero-event{font-size:.85rem;letter-spacing:3px;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+.hero-title{font-size:2.4rem;font-weight:800;letter-spacing:-1px;margin-bottom:4px}
+.hero-date{opacity:.7;font-size:.9rem;margin-bottom:16px}
+.pr-banner{background:var(--primary);display:inline-block;padding:6px 20px;border-radius:20px;font-weight:700;font-size:.95rem;margin-bottom:8px}
+/* SECTIONS */
+.section{max-width:1100px;margin:0 auto;padding:32px 16px 0}
+.section-title{font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--primary),transparent)}
+/* STAT CARDS */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:16px 12px;text-align:center;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.stat-val{font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:4px;word-break:break-word}
+.stat-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+/* SPLITS */
+.split-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:24px}
+.split-card{background:var(--card);border-radius:var(--radius);padding:12px;border:1px solid var(--border)}
+.split-label{font-size:.72rem;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.split-pace{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.split-bar-bg{background:#F1F5F9;border-radius:4px;height:6px;margin-bottom:4px}
+.split-bar{height:6px;border-radius:4px;transition:width .5s}
+.split-diff{font-size:.72rem;font-weight:600}
+/* INSIGHTS */
+.insight{padding:12px 16px;border-radius:8px;margin-bottom:10px;border-left:4px solid}
+.insight.pos{background:#F0FDF4;border-color:#22C55E}
+.insight.neg{background:#FFF1F2;border-color:var(--primary)}
+.insight.warn{background:#FFFBEB;border-color:#F59E0B}
+.insight-icon{margin-right:6px}
+/* COMPARISON TABLE */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);margin-bottom:24px}
+th{background:var(--navy);color:#fff;padding:10px 8px;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+td{padding:9px 8px;border-bottom:1px solid var(--border);font-size:.82rem}
+tr:last-child td{border-bottom:none}
+tr.current-race{background:#FFF3EC;font-weight:600}
+tr.month-header td{background:var(--navy);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.5px;padding:7px 8px}
+tr.key-row{background:linear-gradient(90deg,#FFFBEB,#fff)}
+tr.key-row td:first-child::before{content:'★ ';color:var(--gold)}
+.dec-ok{color:#16A34A;font-weight:600}
+.dec-warn{color:#D97706;font-weight:600}
+.dec-bad{color:#DC2626;font-weight:600}
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.cat-vo2{background:#8B5CF6;color:#fff}
+.cat-lt{background:#EF4444;color:#fff}
+.cat-race{background:#F97316;color:#fff}
+.cat-long{background:#2563EB;color:#fff}
+.cat-mlr{background:#0EA5E9;color:#fff}
+.cat-ga{background:#16A34A;color:#fff}
+.cat-rec{background:#64748B;color:#fff}
+.cat-easy{background:#94A3B8;color:#fff}
+.cat-shk{background:#22C55E;color:#fff}
+.cat-dbl{background:#0D9488;color:#fff}
+.cat-taper{background:#8B5CF6;color:#fff}
+.hr-ok{color:#16A34A;font-weight:700}
+.hr-mid{color:#D97706;font-weight:700}
+.hr-high{color:#DC2626;font-weight:700}
+/* CHART */
+.chart{display:flex;align-items:flex-end;gap:4px;height:160px;padding:8px 0 0;margin-bottom:8px}
+.bar-col{display:flex;flex-direction:column;align-items:center;flex:1;height:100%}
+.bar{background:linear-gradient(180deg,var(--primary),var(--navy));border-radius:4px 4px 0 0;width:100%;min-height:4px;margin-top:auto}
+.bar-val{font-size:.6rem;color:var(--muted);margin-bottom:2px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.bar-label{font-size:.55rem;color:var(--muted);margin-top:4px;text-align:center}
+/* CALLOUT */
+.callout{background:linear-gradient(135deg,#FFF1F2,#FFF8F0);border:1px solid #FECACA;border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;font-size:.88rem;line-height:1.7}
+.callout strong{color:var(--primary)}
+/* FOOTER */
+.footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:.75rem;margin-top:32px;border-top:1px solid var(--border)}
+@media print{body{font-size:11px}.section{padding:16px 8px 0}.hero{padding:24px 16px}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-flag">🇦🇺</div>
+  <div class="hero-event">Nike · Melbourne Marathon Festival</div>
+  <div class="hero-title">Melbourne Marathon 2025</div>
+  <div class="hero-date">12 October 2025 · Melbourne, Australia</div>
+  <div class="pr-banner">🏃 3:04:17 &nbsp;·&nbsp; Personal Best Journey</div>
+  <div style="opacity:.8;font-size:.85rem;margin-top:8px">Race #10 · Finish at the Melbourne Cricket Ground</div>
+</div>
+
+<!-- ATHLETE NOTE -->
+<div class="section">
+  <div class="callout">
+    <strong>Athlete's note:</strong> "Thank you Melbourne. What an awesome course with key landmarks, and the amazing finish at the 'G' — such a buzz. Timing wise wasn't ideal as was aiming sub-3 but was happy nonetheless. Heart rate got way too high and not something I expected. Either going too hard too early or just not there after my cold/flu."
+  </div>
+</div>
+
+<!-- RACE STATS -->
+<div class="section">
+  <div class="section-title">Race Day Metrics</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-val">3:04:17</div><div class="stat-lbl">Finish Time</div></div>
+    <div class="stat-card"><div class="stat-val">4:17/km</div><div class="stat-lbl">Avg Pace</div></div>
+    <div class="stat-card"><div class="stat-val">169/196</div><div class="stat-lbl">Avg / Max HR</div></div>
+    <div class="stat-card"><div class="stat-val">18.0%</div><div class="stat-lbl">Cardiac Drift <span style="color:#ef4444;font-size:.7em">SEVERE</span></div></div>
+    <div class="stat-card"><div class="stat-val">94 spm</div><div class="stat-lbl">Cadence</div></div>
+    <div class="stat-card"><div class="stat-val">222 W</div><div class="stat-lbl">Power</div></div>
+    <div class="stat-card"><div class="stat-val">+116 / -117m</div><div class="stat-lbl">Elevation</div></div>
+    <div class="stat-card"><div class="stat-val">12°C / 74%</div><div class="stat-lbl">Temp / Humidity</div></div>
+    <div class="stat-card"><div class="stat-val">10 km/h</div><div class="stat-lbl">Wind</div></div>
+    <div class="stat-card"><div class="stat-val">2,129 kcal</div><div class="stat-lbl">Calories</div></div>
+    <div class="stat-card"><div class="stat-val">48.28</div><div class="stat-lbl">VO₂max</div></div>
+    <div class="stat-card"><div class="stat-val">Metaspeed Sky Paris (Blue)</div><div class="stat-lbl">Shoes</div></div>
+</div>
+</div>
+
+<!-- SPLITS -->
+<div class="section">
+  <div class="section-title">Kilometre Split Analysis</div>
+  <div class="split-grid">
+    <div class="split-card">
+      <div class="split-label">km 0–5</div>
+      <div class="split-pace" style="color:#1D4ED8">4:08/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:35%;background:#1D4ED8"></div>
+      </div>
+      <div class="split-diff" style="color:#1D4ED8">−9s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 5–10</div>
+      <div class="split-pace" style="color:#1D4ED8">4:03/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:30%;background:#1D4ED8"></div>
+      </div>
+      <div class="split-diff" style="color:#1D4ED8">−14s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 10–15</div>
+      <div class="split-pace" style="color:#1D4ED8">4:07/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:34%;background:#1D4ED8"></div>
+      </div>
+      <div class="split-diff" style="color:#1D4ED8">−10s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 15–20</div>
+      <div class="split-pace" style="color:#1D4ED8">4:09/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:36%;background:#1D4ED8"></div>
+      </div>
+      <div class="split-diff" style="color:#1D4ED8">−8s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 20–25</div>
+      <div class="split-pace" style="color:#1D4ED8">4:10/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:37%;background:#1D4ED8"></div>
+      </div>
+      <div class="split-diff" style="color:#1D4ED8">−8s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 25–30</div>
+      <div class="split-pace" style="color:#2563EB">4:17/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:44%;background:#2563EB"></div>
+      </div>
+      <div class="split-diff" style="color:#2563EB">−0s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 30–35</div>
+      <div class="split-pace" style="color:#2563EB">4:18/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:45%;background:#2563EB"></div>
+      </div>
+      <div class="split-diff" style="color:#2563EB">+1s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 35–40</div>
+      <div class="split-pace" style="color:#EF4444">4:48/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:75%;background:#EF4444"></div>
+      </div>
+      <div class="split-diff" style="color:#EF4444">+31s vs avg</div>
+    </div>
+    <div class="split-card">
+      <div class="split-label">km 40–42.9</div>
+      <div class="split-pace" style="color:#EF4444">5:07/km</div>
+      <div class="split-bar-bg">
+        <div class="split-bar" style="width:94%;background:#EF4444"></div>
+      </div>
+      <div class="split-diff" style="color:#EF4444">+50s vs avg</div>
+    </div></div>
+  <p style="font-size:.75rem;color:var(--muted);margin-bottom:24px">
+    Bars coloured relative to race average pace 4:17/km.
+    GPS produced a split at km 20–21; laps 5+6 merged into km 20–25.
+  </p>
+</div>
+
+<!-- INSIGHTS -->
+<div class="section">
+  <div class="section-title">Race Analysis & Insights</div>
+  <div style="margin-bottom:8px;font-weight:600;color:#16A34A">Positives</div>
+  <div class="insight pos"><span class="insight-icon">🏟️</span><strong>MCG finish</strong> — Completing the Melbourne Marathon with its iconic finish inside the Melbourne Cricket Ground — a unique and memorable experience.</div>
+<div class="insight pos"><span class="insight-icon">📏</span><strong>Extraordinary long-run volume</strong> — 6 runs of 30km or more in this build, including back-to-back 35km weeks, building exceptional late-race endurance.</div>
+<div class="insight pos"><span class="insight-icon">⚡</span><strong>12 VO₂max sessions</strong> — 12 dedicated VO₂max interval sessions across the 18-week build, progressively increasing intensity and pace.</div>
+<div class="insight pos"><span class="insight-icon">🏃</span><strong>Strong early pacing</strong> — Held consistent 4:08–4:10/km for the first 25km, well below target pace and demonstrating strong early-race execution.</div>
+
+  <div style="margin:16px 0 8px;font-weight:600;color:#DC2626">Areas of Concern</div>
+  <div class="insight neg"><span class="insight-icon">🔴</span><strong>Severe cardiac drift (18%)</strong> — Aerobic decoupling of 18% is in the severe range (normal <5%). Likely explained by illness — a cold/flu in the days before race day significantly elevated heart rate throughout.</div>
+<div class="insight neg"><span class="insight-icon">📉</span><strong>Major fade from km 35</strong> — Pace slipped to 4:50/km (km 35–40) and 5:08/km (km 40–42.9) — a 30–50 second per km drop from race average, costing approximately 3–4 minutes in the final 7km.</div>
+<div class="insight neg"><span class="insight-icon">💓</span><strong>HR max 196 bpm</strong> — Maximum heart rate of 196 bpm is exceptionally high and atypical, consistent with illness-induced cardiac stress rather than normal race exertion.</div>
+<div class="insight neg"><span class="insight-icon">🌧️</span><strong>Pre-race illness impact</strong> — Athlete noted going 'too hard too early or just not there after cold/flu' — the physiological data strongly supports the illness hypothesis: extreme HR, severe drift, late-race fade.</div>
+
+  <div style="margin:16px 0 8px;font-weight:600;color:#D97706">Warnings</div>
+  <div class="insight warn"><span class="insight-icon">⚠️</span><strong>Sub-3 goal missed by 4:17</strong> — Target was sub-3:00:00; finished 3:04:17. With illness excluded, the training data (peak 118km weeks, 10× 30km+ runs) suggests sub-3 fitness was likely achieved.</div>
+<div class="insight warn"><span class="insight-icon">📊</span><strong>HR 169 avg at 4:18/km pace</strong> — Average heart rate 20+ bpm above typical races at similar pace — a strong marker of physiological stress on race day.</div>
+
+</div>
+
+<!-- 5-RACE COMPARISON -->
+<div class="section">
+  <div class="section-title">5-Race Performance Comparison</div>
+  <div style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Race</th><th>Distance</th><th>Time</th><th>Pace</th>
+        <th>HR avg/max</th><th>Cardiac Drift</th><th>Conditions</th>
+        <th>Elevation</th><th>Shoes</th>
+      </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>🇦🇺 Sydney 2024 </td>
+      <td>42.67 km</td>
+      <td><strong>3:16:35</strong></td>
+      <td>4:36/km</td>
+      <td>152/168</td>
+      <td class="dec-ok">+5.8%</td>
+      <td>14°C / 52%</td>
+      <td>55m</td>
+      <td>Adizero Adios Pro 3</td>
+    </tr>
+    <tr>
+      <td>🇯🇵 Kobe 2024 </td>
+      <td>42.42 km</td>
+      <td><strong>3:18:12</strong></td>
+      <td>4:40/km</td>
+      <td>167/178</td>
+      <td class="dec-warn">+10.0%</td>
+      <td>21°C / 81%</td>
+      <td>105m</td>
+      <td>Adizero Adios Pro 3</td>
+    </tr>
+    <tr>
+      <td>🇭🇰 HK 2025 </td>
+      <td>42.13 km</td>
+      <td><strong>3:06:08</strong></td>
+      <td>4:25/km</td>
+      <td>174/194</td>
+      <td class="dec-ok">-2.1%</td>
+      <td>11°C / 40%</td>
+      <td>210m</td>
+      <td>Metaspeed Sky Paris</td>
+    </tr>
+    <tr>
+      <td>🇯🇵 Tokyo 2025 </td>
+      <td>42.59 km</td>
+      <td><strong>3:04:00</strong></td>
+      <td>4:19/km</td>
+      <td>164/176</td>
+      <td class="dec-bad">+12.3%</td>
+      <td>17°C / 45%</td>
+      <td>57m</td>
+      <td>Metaspeed Sky Paris</td>
+    </tr>
+    <tr class="current-race">
+      <td>🇦🇺 Melbourne 2025 🤒</td>
+      <td>42.89 km</td>
+      <td><strong>3:04:17</strong></td>
+      <td>4:17/km</td>
+      <td>169/196</td>
+      <td class="dec-bad">+18.0%</td>
+      <td>12°C / 74%</td>
+      <td>116m</td>
+      <td>Metaspeed Sky Paris (Blue)</td>
+    </tr></tbody>
+  </table>
+  </div>
+  <p style="font-size:.75rem;color:var(--muted);margin-bottom:24px">
+    🤒 Athlete reported illness (cold/flu) in the days before Melbourne. Cardiac drift of 18% is the highest across all 5 races.
+  </p>
+</div>
+
+<!-- 5KM SPLIT COMPARISON -->
+<div class="section">
+  <div class="section-title">5km Split Comparison — All 5 Races</div>
+  <p style="font-size:.78rem;color:var(--muted);margin-bottom:14px">
+    Each cell shows pace/km for that 5km segment, coloured relative to each race's own average pace.&nbsp;
+    <span style="display:inline-flex;align-items:center;gap:3px;margin-right:8px"><span style="width:11px;height:11px;background:#16A34A;border-radius:2px;display:inline-block"></span> ≥8s faster</span>
+    <span style="display:inline-flex;align-items:center;gap:3px;margin-right:8px"><span style="width:11px;height:11px;background:#86EFAC;border-radius:2px;display:inline-block"></span> 3–7s faster</span>
+    <span style="display:inline-flex;align-items:center;gap:3px;margin-right:8px"><span style="width:11px;height:11px;background:#FEFCE8;border-radius:2px;border:1px solid #E5E7EB;display:inline-block"></span> on target</span>
+    <span style="display:inline-flex;align-items:center;gap:3px;margin-right:8px"><span style="width:11px;height:11px;background:#FCA5A5;border-radius:2px;display:inline-block"></span> 6–20s slower</span>
+    <span style="display:inline-flex;align-items:center;gap:3px;margin-right:8px"><span style="width:11px;height:11px;background:#EF4444;border-radius:2px;display:inline-block"></span> >20s slower</span>
+    &nbsp;★ = fastest split for that race.
+  </p>
+  <div style="overflow-x:auto;margin-bottom:8px">
+  <table style="font-size:.8rem;min-width:860px">
+    <thead>
+      <tr>
+        <th style="min-width:145px;white-space:nowrap">Race</th>
+        <th style="white-space:nowrap;text-align:center">Avg</th>
+        <th style="white-space:nowrap;text-align:center">0–5 km</th>
+        <th style="white-space:nowrap;text-align:center">5–10 km</th>
+        <th style="white-space:nowrap;text-align:center">10–15 km</th>
+        <th style="white-space:nowrap;text-align:center">15–20 km</th>
+        <th style="white-space:nowrap;text-align:center">20–25 km</th>
+        <th style="white-space:nowrap;text-align:center">25–30 km</th>
+        <th style="white-space:nowrap;text-align:center">30–35 km</th>
+        <th style="white-space:nowrap;text-align:center">35–40 km</th>
+        <th style="white-space:nowrap;text-align:center">40+ km</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Sydney 2024 · avg 4:36/km = 276 s/km -->
+      <tr>
+        <td style="font-weight:600;white-space:nowrap">🇦🇺 Sydney 2024</td>
+        <td style="text-align:center;font-weight:700">4:36</td>
+        <!-- 283 → +7 → slow (#FCA5A5) -->
+        <td style="text-align:center;background:#FCA5A5;color:#7F1D1D;font-weight:600;padding:7px 6px">4:43</td>
+        <!-- 274 → -2 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:34</td>
+        <!-- 268 → -8 → dark green ★ fastest -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:700;padding:7px 6px">★ 4:28</td>
+        <!-- 271 → -5 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:31</td>
+        <!-- 274 → -2 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:34</td>
+        <!-- 277 → +1 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:37</td>
+        <!-- 285 → +9 → slow (#FCA5A5) -->
+        <td style="text-align:center;background:#FCA5A5;color:#7F1D1D;font-weight:600;padding:7px 6px">4:45</td>
+        <!-- 280 → +4 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:40</td>
+        <!-- 273 → -3 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:33</td>
+      </tr>
+      <!-- Kobe 2024 · avg 4:40/km = 280 s/km -->
+      <tr>
+        <td style="font-weight:600;white-space:nowrap">🇯🇵 Kobe 2024</td>
+        <td style="text-align:center;font-weight:700">4:40</td>
+        <!-- 271 → -9 → dark green -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:600;padding:7px 6px">4:31</td>
+        <!-- 262 → -18 → dark green ★ fastest -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:700;padding:7px 6px">★ 4:22</td>
+        <!-- 268 → -12 → dark green -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:600;padding:7px 6px">4:28</td>
+        <!-- 273 → -7 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:33</td>
+        <!-- 273 → -7 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:33</td>
+        <!-- 278 → -2 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:38</td>
+        <!-- 293 → +13 → slow (#FCA5A5) -->
+        <td style="text-align:center;background:#FCA5A5;color:#7F1D1D;font-weight:600;padding:7px 6px">4:53</td>
+        <!-- 312 → +32 → much slower (#EF4444) -->
+        <td style="text-align:center;background:#EF4444;color:#fff;font-weight:700;padding:7px 6px">5:12</td>
+        <!-- 306 → +26 → much slower (#EF4444) -->
+        <td style="text-align:center;background:#EF4444;color:#fff;font-weight:600;padding:7px 6px">5:06</td>
+      </tr>
+      <!-- HK 2025 · avg 4:25/km = 265 s/km -->
+      <tr>
+        <td style="font-weight:600;white-space:nowrap">🇭🇰 HK 2025</td>
+        <td style="text-align:center;font-weight:700">4:25</td>
+        <!-- 268 → +3 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:28</td>
+        <!-- 259 → -6 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:19</td>
+        <!-- 259 → -6 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:19</td>
+        <!-- 255 → -10 → dark green ★ fastest -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:700;padding:7px 6px">★ 4:15</td>
+        <!-- 259 → -6 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:19</td>
+        <!-- 261 → -4 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:21</td>
+        <!-- 270 → +5 → on target (border) -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:30</td>
+        <!-- 284 → +19 → slow (#FCA5A5) -->
+        <td style="text-align:center;background:#FCA5A5;color:#7F1D1D;font-weight:600;padding:7px 6px">4:44</td>
+        <!-- 278 → +13 → slow (#FCA5A5) -->
+        <td style="text-align:center;background:#FCA5A5;color:#7F1D1D;font-weight:600;padding:7px 6px">4:38</td>
+      </tr>
+      <!-- Tokyo 2025 · avg 4:19/km = 259 s/km -->
+      <tr>
+        <td style="font-weight:600;white-space:nowrap">🇯🇵 Tokyo 2025</td>
+        <td style="text-align:center;font-weight:700">4:19</td>
+        <!-- 242 → -17 → dark green ★ (estimated from 10km auto-lap) -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:700;padding:7px 6px">★ 4:02†</td>
+        <!-- 242 → -17 → dark green (estimated) -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:700;padding:7px 6px">★ 4:02†</td>
+        <!-- lap2: 242 → -17 → dark green -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:600;padding:7px 6px">4:02</td>
+        <!-- lap3: 248 → -11 → dark green -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:600;padding:7px 6px">4:08</td>
+        <!-- lap4: 253 → -6 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:13</td>
+        <!-- lap5: 262 → +3 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:22</td>
+        <!-- lap6: 274 → +15 → slow (#FCA5A5) -->
+        <td style="text-align:center;background:#FCA5A5;color:#7F1D1D;font-weight:600;padding:7px 6px">4:34</td>
+        <!-- lap7: 292 → +33 → much slower (#EF4444) -->
+        <td style="text-align:center;background:#EF4444;color:#fff;font-weight:600;padding:7px 6px">4:52</td>
+        <!-- lap8: 302 → +43 → much slower (#EF4444) -->
+        <td style="text-align:center;background:#EF4444;color:#fff;font-weight:600;padding:7px 6px">5:02</td>
+      </tr>
+      <!-- Melbourne 2025 · avg 4:17/km = 257 s/km · CURRENT RACE -->
+      <tr class="current-race">
+        <td style="font-weight:700;white-space:nowrap">🇦🇺 Melbourne 2025 🤒</td>
+        <td style="text-align:center;font-weight:700">4:17</td>
+        <!-- 248 → -9 → dark green -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:600;padding:7px 6px">4:08</td>
+        <!-- 243 → -14 → dark green ★ fastest -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:700;padding:7px 6px">★ 4:03</td>
+        <!-- 247 → -10 → dark green -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:600;padding:7px 6px">4:07</td>
+        <!-- 249 → -8 → dark green -->
+        <td style="text-align:center;background:#16A34A;color:#fff;font-weight:600;padding:7px 6px">4:09</td>
+        <!-- 250 → -7 → light green -->
+        <td style="text-align:center;background:#86EFAC;color:#166534;font-weight:600;padding:7px 6px">4:10</td>
+        <!-- 257 → 0 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:17</td>
+        <!-- 258 → +1 → on target -->
+        <td style="text-align:center;background:#FEFCE8;color:#854D0E;font-weight:600;padding:7px 6px">4:18</td>
+        <!-- 288 → +31 → much slower (#EF4444) -->
+        <td style="text-align:center;background:#EF4444;color:#fff;font-weight:700;padding:7px 6px">4:48</td>
+        <!-- 307 → +50 → much slower (#EF4444) -->
+        <td style="text-align:center;background:#EF4444;color:#fff;font-weight:700;padding:7px 6px">5:07</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:.72rem;color:var(--muted);margin-bottom:24px">
+    † Tokyo GPS recorded a single 10km auto-lap for km 0–10 (avg 4:02/km); values shown for 0–5 and 5–10 are equal estimates from that lap. All other races use Garmin 5km auto-laps. Pace = min:sec per km. Data sourced from Runalyze.
+  </p>
+</div>
+
+<!-- TRAINING OVERVIEW -->
+<div class="section">
+  <div class="section-title">18-Week Training Build Overview</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-val">129</div><div class="stat-lbl">Running Sessions</div></div>
+    <div class="stat-card"><div class="stat-val">1597 km</div><div class="stat-lbl">Total Training km</div></div>
+    <div class="stat-card"><div class="stat-val">119 km</div><div class="stat-lbl">Peak Week (Sep 1–7)</div></div>
+    <div class="stat-card"><div class="stat-val">11</div><div class="stat-lbl">Long Runs</div></div>
+    <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">Runs ≥ 30km</div></div>
+    <div class="stat-card"><div class="stat-val">40</div><div class="stat-lbl">Key Workouts</div></div>
+    <div class="stat-card"><div class="stat-val">12</div><div class="stat-lbl">VO₂max Sessions</div></div>
+    <div class="stat-card"><div class="stat-val">17</div><div class="stat-lbl">LT / Tempo Sessions</div></div>
+</div>
+</div>
+
+<!-- WEEKLY CHART -->
+<div class="section">
+  <div class="section-title">Weekly Volume (km)</div>
+  <div class="chart">
+    <div class="bar-col">
+      <div class="bar-val">77</div>
+      <div class="bar" style="height:64%"></div>
+      <div class="bar-label">W24</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">78</div>
+      <div class="bar" style="height:65%"></div>
+      <div class="bar-label">W25</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">69</div>
+      <div class="bar" style="height:58%"></div>
+      <div class="bar-label">W26</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">91</div>
+      <div class="bar" style="height:77%"></div>
+      <div class="bar-label">W27</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">63</div>
+      <div class="bar" style="height:53%"></div>
+      <div class="bar-label">W28</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">44</div>
+      <div class="bar" style="height:36%"></div>
+      <div class="bar-label">W29</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">108</div>
+      <div class="bar" style="height:90%"></div>
+      <div class="bar-label">W30</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">106</div>
+      <div class="bar" style="height:89%"></div>
+      <div class="bar-label">W31</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">102</div>
+      <div class="bar" style="height:85%"></div>
+      <div class="bar-label">W32</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">100</div>
+      <div class="bar" style="height:84%"></div>
+      <div class="bar-label">W33</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">115</div>
+      <div class="bar" style="height:96%"></div>
+      <div class="bar-label">W34</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">77</div>
+      <div class="bar" style="height:64%"></div>
+      <div class="bar-label">W35</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">119</div>
+      <div class="bar" style="height:100%"></div>
+      <div class="bar-label">W36</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">98</div>
+      <div class="bar" style="height:82%"></div>
+      <div class="bar-label">W37</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">115</div>
+      <div class="bar" style="height:97%"></div>
+      <div class="bar-label">W38</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">100</div>
+      <div class="bar" style="height:84%"></div>
+      <div class="bar-label">W39</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">43</div>
+      <div class="bar" style="height:36%"></div>
+      <div class="bar-label">W40</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-val">52</div>
+      <div class="bar" style="height:43%"></div>
+      <div class="bar-label">W41</div>
+    </div></div>
+  <p style="font-size:.75rem;color:var(--muted);margin-bottom:24px">
+    Peak week: <strong>Sep 1–7 — 119 km</strong>.
+    W29 (Jul 14–20): Vietnam holiday — planned reduction.
+    W40 (Sep 29–Oct 5): taper commencement.
+  </p>
+</div>
+
+<!-- TRAINING LOG -->
+<div class="section">
+  <div class="section-title">Full Training Log (Jun 9 – Oct 12, 2025)</div>
+  <div style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th><th>Session</th><th>Type</th><th>km</th>
+        <th>Pace</th><th>HR avg/max</th><th>HR ✓</th><th>RPE</th><th>Plan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="month-header"><td colspan="9">June 2025</td></tr>
+<tr>
+      <td>06-09</td>
+      <td>Rest day jog 6km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>6.0</td>
+      <td>5:09</td>
+      <td>131/140</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>06-10</td>
+      <td>IT 13km w 7km @ threshold</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>12.9</td>
+      <td>4:48</td>
+      <td>149/170</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-11</td>
+      <td>Recovery 7km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>7.0</td>
+      <td>5:34</td>
+      <td>131/144</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>06-12</td>
+      <td>IT 8km w 5x1km repeats</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>10.0</td>
+      <td>4:46</td>
+      <td>150/169</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-13</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:40</td>
+      <td>129/138</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-14</td>
+      <td>Easy 14km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>14.2</td>
+      <td>5:19</td>
+      <td>140/156</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-15</td>
+      <td>Sunday long 16km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>16.5</td>
+      <td>6:14</td>
+      <td>139/170</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-16</td>
+      <td>Rest day jog 5km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>5.0</td>
+      <td>5:42</td>
+      <td>125/139</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-17</td>
+      <td>General Aerobic 13km w 10x100m strides</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>13.5</td>
+      <td>5:24</td>
+      <td>136/166</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-18</td>
+      <td>MLR Easy 16km</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td>16.1</td>
+      <td>5:34</td>
+      <td>134/155</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-19</td>
+      <td>Recovery 8km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>9.0</td>
+      <td>5:27</td>
+      <td>128/141</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-20</td>
+      <td>Easy 10km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.1</td>
+      <td>5:25</td>
+      <td>136/160</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-21</td>
+      <td>Recovery 9km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>9.1</td>
+      <td>5:16</td>
+      <td>130/150</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>06-22</td>
+      <td>Sunday Long 15km w 10km Threshold</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>15.4</td>
+      <td>5:08</td>
+      <td>150/175</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 19</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-23</td>
+      <td>Rest day jog 3km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>3.0</td>
+      <td>5:39</td>
+      <td>116/123</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>06-24</td>
+      <td>Tempo 10km</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>10.1</td>
+      <td>4:53</td>
+      <td>140/161</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>06-25</td>
+      <td>IT 10km w 5x1000m & 60s float</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>10.0</td>
+      <td>4:58</td>
+      <td>146/166</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-26</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:17</td>
+      <td>132/145</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>06-27</td>
+      <td>IT 11km w 3x2500m ST & 60s float</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>11.7</td>
+      <td>5:00</td>
+      <td>145/163</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-28</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:20</td>
+      <td>130/145</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-29</td>
+      <td>Sunday recovery 14km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>14.1</td>
+      <td>5:17</td>
+      <td>138/156</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>06-30</td>
+      <td>Rest day jog 5km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>5.1</td>
+      <td>5:08</td>
+      <td>128/141</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="month-header"><td colspan="9">July 2025</td></tr>
+<tr>
+      <td>07-01</td>
+      <td>Tuesday General Aerobic 14km</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>14.4</td>
+      <td>5:30</td>
+      <td>135/152</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-02</td>
+      <td>Tempo 10km</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>10.1</td>
+      <td>4:56</td>
+      <td>141/163</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-03</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:22</td>
+      <td>137/151</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-04</td>
+      <td>Tempo 14km</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>14.2</td>
+      <td>4:53</td>
+      <td>147/170</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-05</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.2</td>
+      <td>5:32</td>
+      <td>127/140</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-06</td>
+      <td>Long tempo 27km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>27.4</td>
+      <td>4:58</td>
+      <td>148/164</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-07</td>
+      <td>Rest day jog 5km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>5.3</td>
+      <td>5:27</td>
+      <td>121/140</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-08</td>
+      <td>Easy 10km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.0</td>
+      <td>5:35</td>
+      <td>132/148</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-09</td>
+      <td>MLR 17km</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td>17.1</td>
+      <td>5:18</td>
+      <td>140/159</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-10</td>
+      <td>Recovery 8km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>8.2</td>
+      <td>5:45</td>
+      <td>120/146</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-11</td>
+      <td>Easy 10km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.1</td>
+      <td>5:06</td>
+      <td>134/152</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-12</td>
+      <td>🇻🇳 recovery 6km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>6.4</td>
+      <td>5:19</td>
+      <td>132/142</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-13</td>
+      <td>🇻🇳 Easy 7km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>6.0</td>
+      <td>5:37</td>
+      <td>118/130</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-14</td>
+      <td>🇻🇳 Easy 7km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>7.0</td>
+      <td>5:11</td>
+      <td>136/156</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-15</td>
+      <td>🇻🇳 easy 8km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>8.1</td>
+      <td>5:21</td>
+      <td>131/147</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-16</td>
+      <td>🇻🇳 Recovery 8km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>8.1</td>
+      <td>5:25</td>
+      <td>130/145</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-18</td>
+      <td>🇻🇳 recovery 5km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>5.3</td>
+      <td>5:40</td>
+      <td>125/142</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-19</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:18</td>
+      <td>138/155</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-20</td>
+      <td>T8 dash 4km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>4.1</td>
+      <td>5:51</td>
+      <td>122/134</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-21</td>
+      <td>Tempo sT 10km</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>10.1</td>
+      <td>4:54</td>
+      <td>153/172</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-22</td>
+      <td>LT 14km w 8km fast</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>14.2</td>
+      <td>4:45</td>
+      <td>151/171</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 19</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-23</td>
+      <td>MLR 90mins / 17km</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td>17.1</td>
+      <td>5:22</td>
+      <td>141/156</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-24</td>
+      <td>Easy 10km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.1</td>
+      <td>5:31</td>
+      <td>134/149</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-25</td>
+      <td>IT 14km w 5x1km 400m float</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>14.2</td>
+      <td>5:03</td>
+      <td>146/170</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-26</td>
+      <td>General Aerobic 12km w 10x100m strides</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>12.0</td>
+      <td>5:22</td>
+      <td>132/162</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-27</td>
+      <td>Sunday long 30km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>30.1</td>
+      <td>5:11</td>
+      <td>146/165</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 19</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-28</td>
+      <td>Rest day jog 6km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>6.0</td>
+      <td>5:45</td>
+      <td>123/139</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-29</td>
+      <td>Double day pt 1 10km</td>
+      <td><span class="badge cat-dbl">Double</span></td>
+      <td>10.0</td>
+      <td>5:28</td>
+      <td>126/142</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-30</td>
+      <td>Double day pt 2 7km</td>
+      <td><span class="badge cat-dbl">Double</span></td>
+      <td>7.0</td>
+      <td>5:31</td>
+      <td>120/131</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>07-30</td>
+      <td>IT 8km 5x1000m w 1min float</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>8.5</td>
+      <td>5:10</td>
+      <td>143/165</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>07-31</td>
+      <td>Recovery 14km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>14.0</td>
+      <td>5:35</td>
+      <td>145/162</td>
+      <td><span class="hr-high">↑</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr class="month-header"><td colspan="9">August 2025</td></tr>
+<tr class="key-row">
+      <td>08-01</td>
+      <td>LT 14km w 10km @ MP pace</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>14.1</td>
+      <td>5:04</td>
+      <td>143/166</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-02</td>
+      <td>Recovery 14km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>14.1</td>
+      <td>5:31</td>
+      <td>128/142</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-03</td>
+      <td>Sunday long 32km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>32.1</td>
+      <td>5:21</td>
+      <td>143/162</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-04</td>
+      <td>Recovery 7km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>7.0</td>
+      <td>5:49</td>
+      <td>118/132</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-05</td>
+      <td>DD IT 10km w 5x1000m & 1min float</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>10.0</td>
+      <td>4:59</td>
+      <td>148/168</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-06</td>
+      <td>DD Recovery 5km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>5.0</td>
+      <td>5:06</td>
+      <td>121/136</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-06</td>
+      <td>Mid week long 16km</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td>16.4</td>
+      <td>5:29</td>
+      <td>136/149</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-07</td>
+      <td>General Aerobic 10km</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>10.1</td>
+      <td>5:10</td>
+      <td>136/154</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-08</td>
+      <td>Mid week long 17.8km</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td>17.8</td>
+      <td>5:02</td>
+      <td>141/170</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-09</td>
+      <td>Easy 10km w 6x100m hill sprints</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.0</td>
+      <td>5:18</td>
+      <td>132/159</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-10</td>
+      <td>Sunday long 25km w 9km MP</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>25.4</td>
+      <td>4:56</td>
+      <td>150/169</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-11</td>
+      <td>Rest day jog 6km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>6.1</td>
+      <td>5:45</td>
+      <td>118/131</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-12</td>
+      <td>General Aerobic 14km</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>14.0</td>
+      <td>5:14</td>
+      <td>139/154</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-13</td>
+      <td>VO₂max 14km w 6x800m fast</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>14.1</td>
+      <td>4:36</td>
+      <td>150/170</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-14</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.0</td>
+      <td>5:33</td>
+      <td>128/145</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-15</td>
+      <td>IT Mid week long 17km w 5x1000m fast</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>17.0</td>
+      <td>5:15</td>
+      <td>138/163</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-16</td>
+      <td>General Aerobic 14km w 10x100m speed</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>14.0</td>
+      <td>5:13</td>
+      <td>138/165</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-17</td>
+      <td>Sunday long 25km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>25.2</td>
+      <td>5:35</td>
+      <td>129/151</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-18</td>
+      <td>Rest day jog 7km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>7.2</td>
+      <td>5:55</td>
+      <td>116/125</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-19</td>
+      <td>Tempo 14km</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>14.1</td>
+      <td>5:10</td>
+      <td>138/153</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-20</td>
+      <td>Mid week half marathon tempo</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>21.2</td>
+      <td>4:54</td>
+      <td>149/168</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-21</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:37</td>
+      <td>130/144</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-22</td>
+      <td>IT LT 17km w 11.7km fast</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>17.0</td>
+      <td>4:51</td>
+      <td>141/159</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-23</td>
+      <td>Easy 10km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.0</td>
+      <td>5:31</td>
+      <td>120/135</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-24</td>
+      <td>Sunday long 35km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>35.3</td>
+      <td>4:54</td>
+      <td>148/165</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 19</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-25</td>
+      <td>Rest day jog 3km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>3.1</td>
+      <td>6:01</td>
+      <td>110/118</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-26</td>
+      <td>General Aerobic 16km</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>16.4</td>
+      <td>5:09</td>
+      <td>137/147</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-27</td>
+      <td>Bonus 5km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>5.7</td>
+      <td>5:54</td>
+      <td>110/143</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-27</td>
+      <td>IT VO₂max 13km w 5x600m fast & 120s float</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>13.0</td>
+      <td>5:13</td>
+      <td>136/171</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-28</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.0</td>
+      <td>5:26</td>
+      <td>123/138</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-29</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.0</td>
+      <td>5:28</td>
+      <td>123/139</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>08-30</td>
+      <td>TT 10km — 42:52</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>13.1</td>
+      <td>4:32</td>
+      <td>156/174</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 20</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>08-31</td>
+      <td>Double day pt 1 5km</td>
+      <td><span class="badge cat-dbl">Double</span></td>
+      <td>5.5</td>
+      <td>5:23</td>
+      <td>128/138</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="month-header"><td colspan="9">September 2025</td></tr>
+<tr>
+      <td>09-01</td>
+      <td>Double day pt 2 14km</td>
+      <td><span class="badge cat-dbl">Double</span></td>
+      <td>14.1</td>
+      <td>5:13</td>
+      <td>127/140</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-01</td>
+      <td>Rest day jog 4km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>4.1</td>
+      <td>5:53</td>
+      <td>116/125</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-02</td>
+      <td>VO₂max 16km w 6x1000m & 350m float</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>16.0</td>
+      <td>4:55</td>
+      <td>143/167</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-03</td>
+      <td>Easy 14km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>14.2</td>
+      <td>5:03</td>
+      <td>134/150</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-04</td>
+      <td>Recovery 14km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>14.1</td>
+      <td>5:31</td>
+      <td>127/141</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-05</td>
+      <td>Recovery 16km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>16.1</td>
+      <td>5:19</td>
+      <td>130/146</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-06</td>
+      <td>General Aerobic 10km</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>10.1</td>
+      <td>5:14</td>
+      <td>134/153</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-07</td>
+      <td>Sunday long 30km w 21km MP</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>30.1</td>
+      <td>4:48</td>
+      <td>150/173</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 19</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-08</td>
+      <td>Rest day jog 3km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>3.1</td>
+      <td>6:00</td>
+      <td>108/134</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-09</td>
+      <td>VO₂max 14.5km w 5x600m fast</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>14.5</td>
+      <td>5:09</td>
+      <td>135/156</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-10</td>
+      <td>Mid week long 18km</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td>18.4</td>
+      <td>5:08</td>
+      <td>129/143</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-11</td>
+      <td>Recovery 10km w 6x100m hill sprints</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.9</td>
+      <td>5:30</td>
+      <td>121/151</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-12</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:29</td>
+      <td>119/131</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-13</td>
+      <td>TT 10km — 44:01</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>13.1</td>
+      <td>4:35</td>
+      <td>148/171</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-14</td>
+      <td>Sunday long 28km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>28.1</td>
+      <td>5:03</td>
+      <td>139/156</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-15</td>
+      <td>Rest day jog 5km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>5.0</td>
+      <td>5:35</td>
+      <td>111/118</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-16</td>
+      <td>Easy 11km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>11.0</td>
+      <td>5:04</td>
+      <td>133/149</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-17</td>
+      <td>VO₂max 17km w 6x1000m fast</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td>17.0</td>
+      <td>4:39</td>
+      <td>140/170</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 18</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-18</td>
+      <td>Recovery 17km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>17.1</td>
+      <td>5:33</td>
+      <td>125/139</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-19</td>
+      <td>General Aerobic 15km w 8x100m speed</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td>15.1</td>
+      <td>4:53</td>
+      <td>135/159</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-20</td>
+      <td>Recovery 15km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>15.1</td>
+      <td>5:08</td>
+      <td>131/142</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-21</td>
+      <td>Sunday long 35km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>35.0</td>
+      <td>5:13</td>
+      <td>147/166</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 19</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-22</td>
+      <td>Rest day jog 6km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>6.0</td>
+      <td>5:17</td>
+      <td>119/130</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-23</td>
+      <td>Tempo 13km</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>13.1</td>
+      <td>4:49</td>
+      <td>149/163</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-25</td>
+      <td>T8 10km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.0</td>
+      <td>5:34</td>
+      <td>119/133</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-25</td>
+      <td>Mid week long 17km</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td>17.1</td>
+      <td>5:10</td>
+      <td>136/148</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-26</td>
+      <td>Recovery 10km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:29</td>
+      <td>125/143</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-27</td>
+      <td>TT 10km — 42:22 🔥</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>13.1</td>
+      <td>4:23</td>
+      <td>153/173</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>09-28</td>
+      <td>Sunday long 30km</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td>30.8</td>
+      <td>5:20</td>
+      <td>145/161</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 17</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-29</td>
+      <td>Rest day jog 4km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>4.2</td>
+      <td>5:31</td>
+      <td>118/126</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>09-30</td>
+      <td>Recovery 2km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>2.1</td>
+      <td>5:45</td>
+      <td>112/120</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr class="month-header"><td colspan="9">October 2025</td></tr>
+<tr>
+      <td>10-01</td>
+      <td>Recovery 8km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>8.2</td>
+      <td>5:44</td>
+      <td>114/122</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-02</td>
+      <td>Recovery 9km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>9.0</td>
+      <td>5:27</td>
+      <td>123/136</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-03</td>
+      <td>Recovery 4km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>4.1</td>
+      <td>5:57</td>
+      <td>107/114</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-04</td>
+      <td>Recovery jog 1km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>1.3</td>
+      <td>6:04</td>
+      <td>110/114</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 11</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-05</td>
+      <td>Recovery Easy 14km</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>14.1</td>
+      <td>5:31</td>
+      <td>129/141</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 16</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>10-06</td>
+      <td>Tempo 5km w 3km MP</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>6.0</td>
+      <td>4:59</td>
+      <td>134/152</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-07</td>
+      <td>Easy 11km</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>11.0</td>
+      <td>5:15</td>
+      <td>128/140</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-08</td>
+      <td>IT Easy 10km w 3km MP</td>
+      <td><span class="badge cat-easy">Easy</span></td>
+      <td>10.1</td>
+      <td>4:59</td>
+      <td>135/158</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>10-10</td>
+      <td>🇦🇺 Tempo 6km</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td>6.2</td>
+      <td>4:45</td>
+      <td>136/161</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-10</td>
+      <td>🇦🇺 Recovery 10km w 6x100 strides</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td>10.1</td>
+      <td>5:11</td>
+      <td>135/180</td>
+      <td><span class="hr-mid">⚠</span></td>
+      <td>RPE 15</td>
+      <td>On plan</td>
+    </tr>
+<tr>
+      <td>10-11</td>
+      <td>🇦🇺 Shake out 7km</td>
+      <td><span class="badge cat-shk">Shakeout</span></td>
+      <td>7.1</td>
+      <td>5:10</td>
+      <td>128/145</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 13</td>
+      <td>On plan</td>
+    </tr>
+<tr class="key-row">
+      <td>10-12</td>
+      <td>🇦🇺 Melbourne Marathon 2025</td>
+      <td><span class="badge cat-race">Race</span></td>
+      <td>42.9</td>
+      <td>4:17</td>
+      <td>169/196</td>
+      <td><span class="hr-ok">✓</span></td>
+      <td>RPE 20</td>
+      <td>On plan</td>
+    </tr>
+
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:.75rem;color:var(--muted);margin:8px 0 32px">
+    ★ = Key workout. HR classification thresholds per session category (Recovery ≤130 / GA ≤145 / Long ≤150 / Quality ≥145).
+    Cross-training (strength ~30 sessions, HIIT ×3, Yoga ×2, Hiking ×1) not shown.
+  </p>
+</div>
+
+<div class="footer">
+  Generated 2026-05-22 · Melbourne Marathon 2025 Race Report · Powered by Runalyze &amp; Claude
+</div>
+</body>
+</html>

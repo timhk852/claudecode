@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Chartered Hong Kong Marathon 2025 — Race &amp; Training Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #C8102E;
+  --gold:    #F2A900;
+  --navy:    #001F5B;
+  --sky:     #009F6B;
+  --light:   #F4F6F9;
+  --mid:     #E2E7EE;
+  --text:    #1A1F2B;
+  --muted:   #5A6270;
+  --white:   #FFFFFF;
+  --mono:    'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', sans-serif; background: var(--light); color: var(--text); font-size: 14px; line-height: 1.5; }
+
+/* Header */
+.site-header { background: var(--navy); color: var(--white); border-bottom: 4px solid var(--primary); }
+.header-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: stretch; }
+.header-flag { background: var(--primary); display: flex; align-items: center; justify-content: center; padding: 20px 28px; font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 900; color: var(--white); letter-spacing: -1px; line-height: 1; }
+.header-text { padding: 18px 28px; flex: 1; }
+.header-subtitle { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .15em; color: var(--sky); text-transform: uppercase; margin-bottom: 4px; }
+.header-title { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; line-height: 1; color: var(--white); letter-spacing: -.5px; }
+.header-date { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 5px; }
+.header-meta { display: flex; gap: 24px; padding: 18px 28px; align-items: center; border-left: 1px solid rgba(255,255,255,.1); }
+.hm-stat { text-align: center; }
+.hm-val { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; color: var(--gold); display: block; }
+.hm-lbl { font-size: 10px; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .08em; }
+
+/* Page */
+.page { max-width: 1400px; margin: 0 auto; padding: 24px 20px 48px; }
+
+/* Section titles */
+.section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .05em; border-left: 4px solid var(--primary); padding-left: 12px; margin: 32px 0 16px; }
+.section-title span { color: var(--primary); }
+
+/* Stat cards */
+.race-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.stat-card { background: var(--white); border: 1px solid var(--mid); border-radius: 8px; padding: 14px 16px; }
+.stat-label { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.stat-value { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1; }
+.stat-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* Split cards */
+.splits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 24px; }
+.split-card { background: var(--white); border: 1px solid var(--mid); border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.split-num { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--muted); min-width: 60px; }
+.split-bar-wrap { flex: 1; height: 6px; background: var(--mid); border-radius: 3px; overflow: hidden; }
+.split-bar { height: 100%; border-radius: 3px; }
+.split-pace { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); min-width: 44px; text-align: right; }
+
+/* Insights */
+.insights { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+@media (max-width: 700px) { .insights { grid-template-columns: 1fr; } }
+.insight { background: var(--white); border: 1px solid var(--mid); border-radius: 8px; padding: 14px 16px; border-left: 3px solid transparent; }
+.insight.pos { border-left-color: #2E7D32; }
+.insight.neg { border-left-color: var(--primary); }
+.insight.warn { border-left-color: var(--gold); }
+.insight-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+.insight-body { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+/* Weekly bar chart */
+.weekly-bars { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin-bottom: 22px; }
+.wb { flex: 1; border-radius: 3px 3px 0 0; position: relative; cursor: default; }
+.wb-label { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; color: var(--muted); white-space: nowrap; }
+.weekly-axis { display: flex; gap: 4px; border-top: 1px solid var(--mid); padding-top: 22px; margin-bottom: 4px; }
+.wa-item { flex: 1; font-size: 9px; color: var(--muted); text-align: center; }
+.chart-note { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 11px; color: var(--muted); padding: 10px 14px; background: var(--white); border: 1px solid var(--mid); border-radius: 8px; }
+.leg-item { display: flex; align-items: center; gap: 5px; }
+.leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+/* Training table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--mid); border-radius: 10px; background: var(--white); box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 960px; }
+thead { background: var(--navy); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+th { padding: 9px 9px; text-align: left; white-space: nowrap; border-right: 1px solid rgba(255,255,255,.08); }
+th:last-child { border-right: none; }
+td { padding: 6px 9px; border-bottom: 1px solid var(--mid); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.month-hdr td { background: var(--navy); color: var(--white); padding: 8px 12px; font-size: 11px; border-bottom: none; }
+.mh-name { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.mh-stats { font-size: 11px; color: rgba(255,255,255,.6); float: right; }
+.key-row td { background: #FEF9EE; }
+.key-row td:first-child { border-left: 3px solid var(--gold); padding-left: 6px; }
+.c-date { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.c-title { max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.c-num { text-align: right; white-space: nowrap; }
+.c-small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.c-mono { font-family: var(--mono); font-size: 11px; text-align: right; white-space: nowrap; font-weight: 600; }
+.c-note { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.hr-ok  { color: #2E7D32; font-weight: 600; }
+.hr-mid { color: #B45309; font-weight: 600; }
+.hr-high { color: var(--primary); font-weight: 600; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 20px; font-size: 10px; font-weight: 600; white-space: nowrap; font-family: 'Barlow Condensed', sans-serif; letter-spacing: .04em; }
+.cat-vo2  { background: #EDE9FE; color: #4C1D95; }
+.cat-lt   { background: #FEE2E2; color: #991B1B; }
+.cat-race { background: #FFEDD5; color: #9A3412; border: 1px solid #FBD5B5; }
+.cat-long { background: #DBEAFE; color: #1E40AF; }
+.cat-mlr  { background: #E0F2FE; color: #0369A1; }
+.cat-tempo { background: #FEF3C7; color: #92400E; }
+.cat-ga   { background: #DCFCE7; color: #166534; }
+.cat-rec  { background: #F1F5F9; color: #475569; }
+.cat-easy { background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0; }
+.cat-shk  { background: #F0FDF4; color: #15803D; }
+.cmp-ok   { background: #DCFCE7; color: #166534; }
+.cmp-hr   { background: #FEF3C7; color: #92400E; }
+.cmp-hard { background: #EDE9FE; color: #5B21B6; }
+.cmp-over { background: #FFF7ED; color: #9A3412; }
+.cmp-off  { background: #FEE2E2; color: #991B1B; }
+
+/* Comparison section */
+.comp-table-wrap { overflow-x: auto; border: 1px solid var(--mid); border-radius: 10px; background: var(--white); box-shadow: 0 1px 4px rgba(0,0,0,.06); margin-bottom: 24px; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.comp-table thead { background: var(--navy); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.comp-table th { padding: 10px 12px; text-align: left; white-space: nowrap; }
+.comp-table td { padding: 10px 12px; border-bottom: 1px solid var(--mid); vertical-align: top; }
+.comp-table tr:last-child td { border-bottom: none; }
+
+/* PR banner */
+.pr-banner { background: linear-gradient(135deg, var(--navy) 0%, #003A80 100%); color: var(--white); border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 20px; }
+.pr-badge { background: var(--primary); color: white; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 900; padding: 8px 16px; border-radius: 6px; white-space: nowrap; }
+.pr-text { font-size: 13px; line-height: 1.5; }
+.pr-text strong { color: var(--gold); font-size: 15px; }
+
+footer { border-top: 1px solid var(--mid); padding: 20px; text-align: center; font-size: 11px; color: var(--muted); max-width: 1400px; margin: 0 auto; }
+footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-flag">42K</div>
+    <div class="header-text">
+      <div class="header-subtitle">Race &amp; Training Report</div>
+      <div class="header-title">Standard Chartered Hong Kong Marathon 2025</div>
+      <div class="header-date">9 February 2025 &bull; 9-week build &bull; 9 Dec 2024 &ndash; 8 Feb 2025</div>
+    </div>
+    <div class="header-meta">
+      <div class="hm-stat"><span class="hm-val">3:06:08</span><span class="hm-lbl">Finish time</span></div>
+      <div class="hm-stat"><span class="hm-val">4:25/km</span><span class="hm-lbl">Avg pace</span></div>
+      <div class="hm-stat"><span class="hm-val">174 bpm</span><span class="hm-lbl">Avg HR</span></div>
+      <div class="hm-stat"><span class="hm-val">~821 km</span><span class="hm-lbl">Train km</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- PR BANNER -->
+  <div class="pr-banner" style="margin-top:20px">
+    <div class="pr-badge">🏆 PR</div>
+    <div class="pr-text">
+      <strong>Personal Record — 3:06:08</strong><br>
+      10 min 27 sec faster than Sydney 2024 (3:16:35) &bull; 12 min 04 sec faster than Kobe 2024 (3:18:12) &bull; Aerobic decoupling −2.1% — exceptional cardiac efficiency
+    </div>
+  </div>
+
+  <!-- RACE DAY STAT CARDS -->
+  <div class="section-title">Race Day — <span>9 February 2025</span></div>
+  <div class="race-grid">
+    
+    <div class="stat-card">
+      <div class="stat-label">Finish Time</div>
+      <div class="stat-value">3:06:08</div>
+      <div class="stat-sub">Official chip time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg Pace</div>
+      <div class="stat-value">4:25/km</div>
+      <div class="stat-sub">Overall 42.13 km</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg HR</div>
+      <div class="stat-value">174 bpm</div>
+      <div class="stat-sub">Max 194 bpm</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Decoupling</div>
+      <div class="stat-value">-2.1%</div>
+      <div class="stat-sub">Cardiac efficiency</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Power</div>
+      <div class="stat-value">220W</div>
+      <div class="stat-sub">Avg running power</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Cadence</div>
+      <div class="stat-value">93 spm</div>
+      <div class="stat-sub">Steps per minute</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Elevation</div>
+      <div class="stat-value">+479m</div>
+      <div class="stat-sub">−512m descent</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Conditions</div>
+      <div class="stat-value">11°C / 40%</div>
+      <div class="stat-sub">Wind 9 km/h</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Calories</div>
+      <div class="stat-value">2,237 kcal</div>
+      <div class="stat-sub">Estimated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">VO2max</div>
+      <div class="stat-value">44.51</div>
+      <div class="stat-sub">Runalyze estimate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">RPE</div>
+      <div class="stat-value">20/20</div>
+      <div class="stat-sub">Borg scale</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Shoes</div>
+      <div class="stat-value">Metaspeed Sky Paris</div>
+      <div class="stat-sub">Race footwear</div>
+    </div>
+  </div>
+
+  <!-- SPLITS -->
+  <div class="section-title">Race Splits <span style="font-size:13px;font-weight:500;text-transform:none;letter-spacing:0">— GPS lap segments</span></div>
+  <div class="splits-grid">
+    
+    <div class="split-card">
+      <span class="split-num">km 0–5</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:56%;background:#2563EB"></div></div>
+      <span class="split-pace">4:27</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 5–10</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:39%;background:#1D4ED8"></div></div>
+      <span class="split-pace">4:19</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 10–15</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:38%;background:#1D4ED8"></div></div>
+      <span class="split-pace">4:18</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 15–20</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:30%;background:#1D4ED8"></div></div>
+      <span class="split-pace">4:14</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 20–25</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:39%;background:#1D4ED8"></div></div>
+      <span class="split-pace">4:19</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 25–30</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:41%;background:#2563EB"></div></div>
+      <span class="split-pace">4:20</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 30–35</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:60%;background:#2563EB"></div></div>
+      <span class="split-pace">4:29</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 35–40</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:90%;background:#F59E0B"></div></div>
+      <span class="split-pace">4:43</span>
+    </div>
+    <div class="split-card">
+      <span class="split-num">km 40–42</span>
+      <div class="split-bar-wrap"><div class="split-bar" style="width:78%;background:#60A5FA"></div></div>
+      <span class="split-pace">4:38</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-bottom:20px">Target pace 4:25/km &nbsp;|&nbsp; <span style="color:#1D4ED8">■</span> Fast &nbsp;<span style="color:#2563EB">■</span> On target &nbsp;<span style="color:#60A5FA">■</span> Slightly slow &nbsp;<span style="color:#F59E0B">■</span> Slow &nbsp;<span style="color:#C8102E">■</span> Very slow</p>
+
+  <!-- RACE INSIGHTS -->
+  <div class="section-title">Race Analysis</div>
+  <div class="insights">
+    
+<div class="insight pos">
+  <div class="insight-title">✓ Personal Record — 10+ Minutes!</div>
+  <div class="insight-body">Finished in 3:06:08 — a massive 10:27 improvement over Sydney 2024 (3:16:35) and 12:04 over Kobe 2024 (3:18:12). A breakthrough performance driven by ideal conditions and a bold mid-race surge.</div>
+</div>
+<div class="insight pos">
+  <div class="insight-title">✓ Exceptional Cardiac Efficiency</div>
+  <div class="insight-body">Aerobic decoupling of −2.1% is extraordinary — most elite marathoners target &lt;5%. Negative decoupling means HR actually trended proportionally better as the race progressed through km 5–30, indicating excellent aerobic base fitness.</div>
+</div>
+<div class="insight pos">
+  <div class="insight-title">✓ Ideal Racing Conditions</div>
+  <div class="insight-body">11°C, 40% humidity, and light 9 km/h wind — near perfect marathon conditions. Contrast with Kobe (21°C, 81% humidity) which explains the significant Kobe decoupling (10%) vs. HK's outstanding −2.1%.</div>
+</div>
+<div class="insight pos">
+  <div class="insight-title">✓ Strong Long-Run Foundation</div>
+  <div class="insight-body">Three runs ≥29 km in the build: 29km (Jan 19), 31km with 691m elevation gain (Jan 26), and 27km (Dec 22). The hilly 31km 3 weeks out was excellent specific preparation for HK's +479m course.</div>
+</div>
+<div class="insight neg">
+  <div class="insight-title">▼ km 35–40 Fade — 4:44/km</div>
+  <div class="insight-body">The 8th lap (km 35–40) slowed to 4:44/km, 19 seconds slower than target — the only significant deviation. High average HR (174 bpm) in a cold race suggests this was primarily a fuelling or muscular fatigue issue rather than cardiac.</div>
+</div>
+<div class="insight neg">
+  <div class="insight-title">▼ Very High Average HR for Conditions</div>
+  <div class="insight-body">174 avg HR in 11°C cool conditions is elevated, especially vs. Sydney's 152 bpm on a similar course. Likely reflects maximal effort and possibly starting the race with pre-existing cardiac stress from peak training load.</div>
+</div>
+<div class="insight warn">
+  <div class="insight-title">⚠ Limited VO₂max Speed Work</div>
+  <div class="insight-body">Only 1 dedicated VO₂max session (5×600m, Jan 28) in the 9-week build. The LT and tempo work was strong, but more ceiling-raising speed work could further unlock sub-3:00 potential in future blocks.</div>
+</div>
+<div class="insight warn">
+  <div class="insight-title">⚠ Taper Week Training Load</div>
+  <div class="insight-body">The final week (Feb 3–8) included a 21km tempo run on Feb 2 — just 7 days pre-race — and total 50km. While the taper was present, that long tempo so close to race day was a slight risk; however, conditions overcame any residual fatigue.</div>
+</div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="section-title">Race Comparison — <span>Sydney 2024 &bull; Kobe 2024 &bull; HK 2025</span></div>
+  <div class="comp-table-wrap">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Race</th><th>Date</th><th>Finish Time</th><th>Avg Pace</th>
+          <th>HR avg/max</th><th>Decoupling</th><th>Conditions</th>
+          <th>Elevation</th><th>2nd Half Fade</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr >
+      <td><strong>🇦🇺 Sydney Marathon 2024</strong></td>
+      <td>15 Sep 2024</td>
+      <td><strong>3:16:35</strong></td>
+      <td>4:36/km</td>
+      <td>152 / 168</td>
+      <td>5.8%</td>
+      <td>14°C / 52%</td>
+      <td>+260m</td>
+      <td>+5s/km</td>
+      <td class="c-small">Beautiful course, tough undulating hills after Harbour Bridg…</td>
+    </tr>
+    <tr >
+      <td><strong>🇯🇵 Kobe Marathon 2024</strong></td>
+      <td>17 Nov 2024</td>
+      <td><strong>3:18:12</strong></td>
+      <td>4:40/km</td>
+      <td>167 / 178</td>
+      <td>10.0%</td>
+      <td>21°C / 81%</td>
+      <td>+76m</td>
+      <td>+21s/km</td>
+      <td class="c-small">Went too fast in first half, wheels came off at 28km. Deadly…</td>
+    </tr>
+    <tr style='background:#FEF9EE;border-left:3px solid var(--gold)'>
+      <td><strong>★ 🇭🇰 HK Marathon 2025</strong></td>
+      <td>9 Feb 2025</td>
+      <td><strong>3:06:08</strong></td>
+      <td>4:25/km</td>
+      <td>174 / 194</td>
+      <td>-2.1%</td>
+      <td>11°C / 40%</td>
+      <td>+479m</td>
+      <td>+8s/km</td>
+      <td class="c-small">PR by 10+ minutes! Conditions ideal — cool &amp; low humidit…</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SPLIT COMPARISON -->
+  <div class="section-title">Split Comparison — <span>5-lap pace by race</span></div>
+  <div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:16px 20px;margin-bottom:24px;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:500px">
+      <thead>
+        <tr style="background:var(--navy);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:11px;text-transform:uppercase">
+          <th style="padding:8px 10px;text-align:left">Segment</th>
+          <th style="padding:8px 10px;text-align:center">🇦🇺 Sydney 2024</th>
+          <th style="padding:8px 10px;text-align:center">🇯🇵 Kobe 2024</th>
+          <th style="padding:8px 10px;text-align:center;background:#001F5B">🇭🇰 HK 2025 ★</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#FEF9EE">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 0–5</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:43</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:31</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:27</td>
+        </tr>
+        <tr style="">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 5–10</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:34</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:22</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:19</td>
+        </tr>
+        <tr style="background:#FEF9EE">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 10–15</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:27</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:28</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:18</td>
+        </tr>
+        <tr style="">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 15–20</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:30</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:32</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:14</td>
+        </tr>
+        <tr style="background:#FEF9EE">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 20–25</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:34</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:33</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:19</td>
+        </tr>
+        <tr style="">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 25–30</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:36</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:38</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:20</td>
+        </tr>
+        <tr style="background:#FEF9EE">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 30–35</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:45</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:53</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:29</td>
+        </tr>
+        <tr style="">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 35–40</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:40</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">5:12</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:43</td>
+        </tr>
+        <tr style="background:#FEF9EE">
+          <td style="padding:7px 10px;font-weight:600;color:var(--muted);font-size:11px">km 40–42</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">4:32</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono)">5:05</td>
+          <td style="padding:7px 10px;text-align:center;font-family:var(--mono);font-weight:700;background:#FEF9EE">4:38</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TRAINING BUILD -->
+  <div class="section-title">Training Build — <span>9 Dec 2024 &ndash; 8 Feb 2025</span></div>
+  <div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:16px 20px;margin-bottom:20px">
+    <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Weekly Running Volume (km)</div>
+    <div class="weekly-bars"><div class="wb" style="height:55%;background:var(--sky);" title="W1 Dec 9 • 67 km"><span class="wb-label">67</span></div><div class="wb" style="height:77%;background:var(--sky);" title="W2 Dec 16 • 93 km"><span class="wb-label">93</span></div><div class="wb" style="height:84%;background:var(--sky);" title="W3 Dec 23 • 102 km"><span class="wb-label">102</span></div><div class="wb" style="height:61%;background:#94A3B8;" title="W4 Dec 30 • 75 km"><span class="wb-label">75</span></div><div class="wb" style="height:83%;background:var(--sky);" title="W5 Jan 6 • 101 km"><span class="wb-label">101</span></div><div class="wb" style="height:100%;background:var(--primary);" title="W6 Jan 13 • 121 km"><span class="wb-label">121</span></div><div class="wb" style="height:91%;background:var(--sky);" title="W7 Jan 20 • 110 km"><span class="wb-label">110</span></div><div class="wb" style="height:85%;background:var(--sky);" title="W8 Jan 27 • 103 km"><span class="wb-label">103</span></div><div class="wb" style="height:41%;background:var(--gold);" title="W9 Feb 3 • 50 km"><span class="wb-label">50</span></div></div>
+    <div class="weekly-axis"><div class="wa-item">W1</div><div class="wa-item">W2</div><div class="wa-item">W3</div><div class="wa-item">W4</div><div class="wa-item">W5</div><div class="wa-item">W6</div><div class="wa-item">W7</div><div class="wa-item">W8</div><div class="wa-item">W9</div></div>
+    <div class="chart-note">Peak week W6 Jan 13 — 120 km &nbsp;|&nbsp; <span style="color:var(--primary)">■</span> Peak &nbsp;<span style="color:var(--sky)">■</span> Build &nbsp;<span style="color:var(--gold)">■</span> Taper &nbsp;<span style="color:#94A3B8">■</span> Race week</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:24px">
+    <div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:12px 14px;text-align:center">
+      <div style="font-size:22px;margin-bottom:4px">🏃</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Running sessions</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:var(--navy)">66</div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:12px 14px;text-align:center">
+      <div style="font-size:22px;margin-bottom:4px">📏</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Total km</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:var(--navy)">821</div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:12px 14px;text-align:center">
+      <div style="font-size:22px;margin-bottom:4px">🏔️</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Peak week</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:var(--navy)">121 km</div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:12px 14px;text-align:center">
+      <div style="font-size:22px;margin-bottom:4px">🏆</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Key workouts</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:var(--navy)">14</div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:12px 14px;text-align:center">
+      <div style="font-size:22px;margin-bottom:4px">📅</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Weeks</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:var(--navy)">9</div>
+    </div>
+  </div>
+
+  <!-- FULL TRAINING TABLE -->
+  <div class="section-title">Full Training Log — <span>66 sessions</span></div>
+  <div class="legend">
+    <span class="leg-item"><span class="leg-dot" style="background:#4C1D95;opacity:.4"></span> VO2max</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#991B1B;opacity:.4"></span> LT</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#9A3412;opacity:.4"></span> Race</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#1E40AF;opacity:.4"></span> Long run</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#0369A1;opacity:.4"></span> MLR</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#92400E;opacity:.4"></span> Tempo LR</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#166534;opacity:.4"></span> GA</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#475569;opacity:.4"></span> Recovery</span>
+    <span class="leg-item"><span style="font-size:11px;color:var(--gold)">★</span> Key workout</span>
+    <span class="leg-item"><span style="font-size:11px;color:#2E7D32;font-weight:700">HR</span> HR colours: green=good / amber=elevated / red=too high</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th><th>Type</th><th>Workout</th><th>Dist</th>
+          <th>Time</th><th>Avg Pace</th><th>Avg HR</th><th>Max HR</th>
+          <th>Elev</th><th>RPE</th><th>Plan</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr class="month-hdr">
+      <td colspan="12">
+        <span class="mh-name">December 2024</span>
+        <span class="mh-stats">24 sessions &bull; 284 km &bull; 3 key</span>
+      </td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 09</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 7km - 18/80">Recovery 7km - 18/80</td>
+      <td class="c-num">7.0&thinsp;km</td>
+      <td class="c-num">39:07</td>
+      <td class="c-mono">5:32/km</td>
+      <td class="c-num hr-ok">118</td>
+      <td class="c-num">127</td>
+      <td class="c-small">+60/−61m</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="Elevation +60/- 61 m, RPE 11">Elevation +60/- 61 m, RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 11</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 7km - 22/75">Recovery 7km - 22/75</td>
+      <td class="c-num">7.0&thinsp;km</td>
+      <td class="c-num">34:59</td>
+      <td class="c-mono">4:57/km</td>
+      <td class="c-num hr-ok">130</td>
+      <td class="c-num">154</td>
+      <td class="c-small">+151/−153m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="Elevation +151/- 153 m, RPE 15">Elevation +151/- 153 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 11</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 7km - 20/80">Recovery 7km - 20/80</td>
+      <td class="c-num">7.1&thinsp;km</td>
+      <td class="c-num">37:41</td>
+      <td class="c-mono">5:20/km</td>
+      <td class="c-num hr-ok">128</td>
+      <td class="c-num">151</td>
+      <td class="c-small">+61/−56m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="Elevation +61/- 56 m, RPE 15">Elevation +61/- 56 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 12</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery walk 3km - 18/80">Recovery walk 3km - 18/80</td>
+      <td class="c-num">3.0&thinsp;km</td>
+      <td class="c-num">49:55</td>
+      <td class="c-mono">16:35/km</td>
+      <td class="c-num hr-ok">76</td>
+      <td class="c-num">115</td>
+      <td class="c-small">—</td>
+      <td class="c-small">9/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="RPE 9">RPE 9</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Dec 13</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td class="c-title" title="Tempo 7km - 18/65">&#9733;&nbsp;Tempo 7km - 18/65</td>
+      <td class="c-num">7.2&thinsp;km</td>
+      <td class="c-num">33:51</td>
+      <td class="c-mono">4:42/km</td>
+      <td class="c-num hr-ok">145</td>
+      <td class="c-num">159</td>
+      <td class="c-small">+47/−44m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +47/- 44 m, RPE 16">Elevation +47/- 44 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 14</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Easy 14km - 14/55">Easy 14km - 14/55</td>
+      <td class="c-num">14.1&thinsp;km</td>
+      <td class="c-num">1:10:37</td>
+      <td class="c-mono">5:00/km</td>
+      <td class="c-num hr-ok">142</td>
+      <td class="c-num">174</td>
+      <td class="c-small">+201/−195m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +201/- 195 m, RPE 16">Elevation +201/- 195 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 15</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Long 21km 6E 13M 2E - 13/45">Long 21km 6E 13M 2E - 13/45</td>
+      <td class="c-num">21.0&thinsp;km</td>
+      <td class="c-num">1:45:24</td>
+      <td class="c-mono">5:00/km</td>
+      <td class="c-num hr-mid">146</td>
+      <td class="c-num">179</td>
+      <td class="c-small">+128/−124m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +128/- 124 m, RPE 16">Elevation +128/- 124 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 16</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest day 3km - 15/45">Rest day 3km - 15/45</td>
+      <td class="c-num">3.1&thinsp;km</td>
+      <td class="c-num">17:29</td>
+      <td class="c-mono">5:33/km</td>
+      <td class="c-num hr-ok">120</td>
+      <td class="c-num">127</td>
+      <td class="c-small">—</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="RPE 11">RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 17</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td class="c-title" title="Medium Long 20km 6E 14T - 13/70">Medium Long 20km 6E 14T - 13/70</td>
+      <td class="c-num">20.1&thinsp;km</td>
+      <td class="c-num">1:35:24</td>
+      <td class="c-mono">4:45/km</td>
+      <td class="c-num hr-mid">151</td>
+      <td class="c-num">191</td>
+      <td class="c-small">+278/−278m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +278/- 278 m, RPE 17">Elevation +278/- 278 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 18</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td class="c-title" title="Medium Long Easy 16km - 18/50">Medium Long Easy 16km - 18/50</td>
+      <td class="c-num">16.0&thinsp;km</td>
+      <td class="c-num">1:24:11</td>
+      <td class="c-mono">5:15/km</td>
+      <td class="c-num hr-ok">132</td>
+      <td class="c-num">146</td>
+      <td class="c-small">+336/−232m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +336/- 232 m, RPE 13">Elevation +336/- 232 m, RPE 13</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 19</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 8km - 14/45">Recovery 8km - 14/45</td>
+      <td class="c-num">8.2&thinsp;km</td>
+      <td class="c-num">42:24</td>
+      <td class="c-mono">5:09/km</td>
+      <td class="c-num hr-ok">126</td>
+      <td class="c-num">155</td>
+      <td class="c-small">+80/−83m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +80/- 83 m, RPE 13">Elevation +80/- 83 m, RPE 13</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 20</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Easy 6km - 31/30">Easy 6km - 31/30</td>
+      <td class="c-num">6.0&thinsp;km</td>
+      <td class="c-num">31:18</td>
+      <td class="c-mono">5:10/km</td>
+      <td class="c-num hr-ok">144</td>
+      <td class="c-num">163</td>
+      <td class="c-small">+62/−64m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +62/- 64 m, RPE 17">Elevation +62/- 64 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 21</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Easy 12km - 14/80">Easy 12km - 14/80</td>
+      <td class="c-num">12.3&thinsp;km</td>
+      <td class="c-num">1:05:05</td>
+      <td class="c-mono">5:16/km</td>
+      <td class="c-num hr-ok">133</td>
+      <td class="c-num">149</td>
+      <td class="c-small">+108/−105m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +108/- 105 m, RPE 15">Elevation +108/- 105 m, RPE 15</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Dec 22</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td class="c-title" title="Sunday longy 27.5km - 17/60">&#9733;&nbsp;Sunday longy 27.5km - 17/60</td>
+      <td class="c-num">27.5&thinsp;km</td>
+      <td class="c-num">2:28:27</td>
+      <td class="c-mono">5:23/km</td>
+      <td class="c-num hr-ok">134</td>
+      <td class="c-num">168</td>
+      <td class="c-small">+288/−287m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +288/- 287 m, RPE 17">Elevation +288/- 287 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 23</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest day jog 3km - 10/85">Rest day jog 3km - 10/85</td>
+      <td class="c-num">3.2&thinsp;km</td>
+      <td class="c-num">17:59</td>
+      <td class="c-mono">5:33/km</td>
+      <td class="c-num hr-ok">117</td>
+      <td class="c-num">124</td>
+      <td class="c-small">—</td>
+      <td class="c-small">9/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="RPE 9">RPE 9</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 24</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="General Aerobic 13km - 15/80">General Aerobic 13km - 15/80</td>
+      <td class="c-num">12.0&thinsp;km</td>
+      <td class="c-num">1:02:12</td>
+      <td class="c-mono">5:09/km</td>
+      <td class="c-num hr-ok">133</td>
+      <td class="c-num">161</td>
+      <td class="c-small">+143/−146m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +143/- 146 m, RPE 15">Elevation +143/- 146 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 24</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Strides 1.52km">Strides 1.52km</td>
+      <td class="c-num">1.5&thinsp;km</td>
+      <td class="c-num">7:03</td>
+      <td class="c-mono">4:38/km</td>
+      <td class="c-num hr-high">158</td>
+      <td class="c-num">166</td>
+      <td class="c-small">—</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="RPE 16">RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 25</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td class="c-title" title="Medium Long Run 22.5km">Medium Long Run 22.5km</td>
+      <td class="c-num">23.0&thinsp;km</td>
+      <td class="c-num">2:02:37</td>
+      <td class="c-mono">5:19/km</td>
+      <td class="c-num hr-ok">132</td>
+      <td class="c-num">164</td>
+      <td class="c-small">+247/−245m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +247/- 245 m, RPE 17">Elevation +247/- 245 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 26</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 8km">Recovery 8km</td>
+      <td class="c-num">8.7&thinsp;km</td>
+      <td class="c-num">47:03</td>
+      <td class="c-mono">5:25/km</td>
+      <td class="c-num hr-ok">125</td>
+      <td class="c-num">147</td>
+      <td class="c-small">+60/−56m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +60/- 56 m, RPE 15">Elevation +60/- 56 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 27</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td class="c-title" title="Medium Long Run 20km - 15/70">Medium Long Run 20km - 15/70</td>
+      <td class="c-num">20.0&thinsp;km</td>
+      <td class="c-num">1:44:52</td>
+      <td class="c-mono">5:14/km</td>
+      <td class="c-num hr-ok">130</td>
+      <td class="c-num">165</td>
+      <td class="c-small">+177/−174m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +177/- 174 m, RPE 16">Elevation +177/- 174 m, RPE 16</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Dec 28</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td class="c-title" title="Tempo 10km - 14/62">&#9733;&nbsp;Tempo 10km - 14/62</td>
+      <td class="c-num">10.6&thinsp;km</td>
+      <td class="c-num">51:28</td>
+      <td class="c-mono">4:51/km</td>
+      <td class="c-num hr-mid">138</td>
+      <td class="c-num">182</td>
+      <td class="c-small">+68/−58m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +68/- 58 m, RPE 16">Elevation +68/- 58 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 29</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td class="c-title" title="Sunday Longy 23km - 15/60">Sunday Longy 23km - 15/60</td>
+      <td class="c-num">23.0&thinsp;km</td>
+      <td class="c-num">2:01:53</td>
+      <td class="c-mono">5:17/km</td>
+      <td class="c-num hr-ok">135</td>
+      <td class="c-num">166</td>
+      <td class="c-small">+242/−240m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +242/- 240 m, RPE 17">Elevation +242/- 240 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 30</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest day tempo 8km - 13/60">Rest day tempo 8km - 13/60</td>
+      <td class="c-num">8.1&thinsp;km</td>
+      <td class="c-num">39:00</td>
+      <td class="c-mono">4:50/km</td>
+      <td class="c-num hr-mid">137</td>
+      <td class="c-num">162</td>
+      <td class="c-small">—</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="RPE 15">RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Dec 31</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Twins Trail run 14km - 14/65">Twins Trail run 14km - 14/65</td>
+      <td class="c-num">14.1&thinsp;km</td>
+      <td class="c-num">2:01:53</td>
+      <td class="c-mono">8:40/km</td>
+      <td class="c-num hr-ok">143</td>
+      <td class="c-num">169</td>
+      <td class="c-small">+737/−983m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +737/- 983 m, RPE 17">Elevation +737/- 983 m, RPE 17</td>
+    </tr>
+    <tr class="month-hdr">
+      <td colspan="12">
+        <span class="mh-name">January 2025</span>
+        <span class="mh-stats">34 sessions &bull; 451 km &bull; 10 key</span>
+      </td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 02</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 10km - 17/75">Recovery 10km - 17/75</td>
+      <td class="c-num">10.0&thinsp;km</td>
+      <td class="c-num">50:30</td>
+      <td class="c-mono">5:02/km</td>
+      <td class="c-num hr-mid">134</td>
+      <td class="c-num">155</td>
+      <td class="c-small">+137/−145m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +137/- 145 m, RPE 15">Elevation +137/- 145 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 02</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Short run home 1km">Short run home 1km</td>
+      <td class="c-num">1.3&thinsp;km</td>
+      <td class="c-num">7:53</td>
+      <td class="c-mono">6:12/km</td>
+      <td class="c-num hr-ok">120</td>
+      <td class="c-num">136</td>
+      <td class="c-small">—</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="RPE 11">RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 03</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 10km - 18/30">Recovery 10km - 18/30</td>
+      <td class="c-num">10.0&thinsp;km</td>
+      <td class="c-num">52:40</td>
+      <td class="c-mono">5:15/km</td>
+      <td class="c-num hr-ok">125</td>
+      <td class="c-num">138</td>
+      <td class="c-small">+151/−153m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +151/- 153 m, RPE 13">Elevation +151/- 153 m, RPE 13</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 04</td>
+      <td><span class="badge cat-shk">Shakeout</span></td>
+      <td class="c-title" title="Shake out 10km - 15/75">Shake out 10km - 15/75</td>
+      <td class="c-num">10.1&thinsp;km</td>
+      <td class="c-num">49:03</td>
+      <td class="c-mono">4:52/km</td>
+      <td class="c-num hr-high">141</td>
+      <td class="c-num">153</td>
+      <td class="c-small">+78/−72m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +78/- 72 m, RPE 15">Elevation +78/- 72 m, RPE 15</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 05</td>
+      <td><span class="badge cat-race">Race</span></td>
+      <td class="c-title" title="HKMZHB Half — Race">&#9733;&nbsp;HKMZHB Half — Race</td>
+      <td class="c-num">21.1&thinsp;km</td>
+      <td class="c-num">1:34:50</td>
+      <td class="c-mono">4:29/km</td>
+      <td class="c-num hr-ok">167</td>
+      <td class="c-num">183</td>
+      <td class="c-small">+124/−117m</td>
+      <td class="c-small">18/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +124/- 117 m, RPE 18">Elevation +124/- 117 m, RPE 18</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 06</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest day jog 5km">Rest day jog 5km</td>
+      <td class="c-num">5.4&thinsp;km</td>
+      <td class="c-num">29:33</td>
+      <td class="c-mono">5:25/km</td>
+      <td class="c-num hr-ok">123</td>
+      <td class="c-num">133</td>
+      <td class="c-small">—</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="RPE 11">RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 07</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="General Aerobic 10km - 15/70">General Aerobic 10km - 15/70</td>
+      <td class="c-num">10.1&thinsp;km</td>
+      <td class="c-num">49:17</td>
+      <td class="c-mono">4:51/km</td>
+      <td class="c-num hr-ok">139</td>
+      <td class="c-num">153</td>
+      <td class="c-small">+136/−136m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +136/- 136 m, RPE 13">Elevation +136/- 136 m, RPE 13</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 08</td>
+      <td><span class="badge cat-mlr">MLR</span></td>
+      <td class="c-title" title="Medium Long run 18km - 17/64">Medium Long run 18km - 17/64</td>
+      <td class="c-num">18.0&thinsp;km</td>
+      <td class="c-num">1:31:57</td>
+      <td class="c-mono">5:06/km</td>
+      <td class="c-num hr-ok">136</td>
+      <td class="c-num">153</td>
+      <td class="c-small">+136/−136m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +136/- 136 m, RPE 16">Elevation +136/- 136 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 09</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 8km - 17/80">Recovery 8km - 17/80</td>
+      <td class="c-num">8.4&thinsp;km</td>
+      <td class="c-num">43:24</td>
+      <td class="c-mono">5:09/km</td>
+      <td class="c-num hr-ok">128</td>
+      <td class="c-num">153</td>
+      <td class="c-small">+176/−172m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +176/- 172 m, RPE 15">Elevation +176/- 172 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 10</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Run commute Pt 2 - 4km">Run commute Pt 2 - 4km</td>
+      <td class="c-num">4.0&thinsp;km</td>
+      <td class="c-num">22:47</td>
+      <td class="c-mono">5:40/km</td>
+      <td class="c-num hr-ok">136</td>
+      <td class="c-num">147</td>
+      <td class="c-small">+68/−72m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="Elevation +68/- 72 m, RPE 13">Elevation +68/- 72 m, RPE 13</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 10</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td class="c-title" title="Speed 16km 4E/7LT/5E - 13/55">&#9733;&nbsp;Speed 16km 4E/7LT/5E - 13/55</td>
+      <td class="c-num">16.0&thinsp;km</td>
+      <td class="c-num">1:17:43</td>
+      <td class="c-mono">4:50/km</td>
+      <td class="c-num hr-ok">151</td>
+      <td class="c-num">177</td>
+      <td class="c-small">+84/−85m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +84/- 85 m, RPE 16">Elevation +84/- 85 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 11</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Saturday Easy 11km - 13/55">Saturday Easy 11km - 13/55</td>
+      <td class="c-num">11.1&thinsp;km</td>
+      <td class="c-num">56:21</td>
+      <td class="c-mono">5:04/km</td>
+      <td class="c-num hr-ok">126</td>
+      <td class="c-num">155</td>
+      <td class="c-small">+87/−84m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +87/- 84 m, RPE 13">Elevation +87/- 84 m, RPE 13</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 12</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td class="c-title" title="Sunday Long 27km - 10/40">&#9733;&nbsp;Sunday Long 27km - 10/40</td>
+      <td class="c-num">26.0&thinsp;km</td>
+      <td class="c-num">2:08:30</td>
+      <td class="c-mono">4:56/km</td>
+      <td class="c-num hr-ok">137</td>
+      <td class="c-num">168</td>
+      <td class="c-small">+224/−218m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +224/- 218 m, RPE 15">Elevation +224/- 218 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 12</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td class="c-title" title="Sunday Long Run warmup">Sunday Long Run warmup</td>
+      <td class="c-num">1.4&thinsp;km</td>
+      <td class="c-num">7:41</td>
+      <td class="c-mono">5:26/km</td>
+      <td class="c-num ">—</td>
+      <td class="c-num">—</td>
+      <td class="c-small">—</td>
+      <td class="c-small">—/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title=""></td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 13</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest Day 5km - 14/60">Rest Day 5km - 14/60</td>
+      <td class="c-num">5.5&thinsp;km</td>
+      <td class="c-num">29:26</td>
+      <td class="c-mono">5:20/km</td>
+      <td class="c-num hr-ok">117</td>
+      <td class="c-num">126</td>
+      <td class="c-small">+102/−100m</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +102/- 100 m, RPE 11">Elevation +102/- 100 m, RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 14</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Double Day AM 10km - 14/70">Double Day AM 10km - 14/70</td>
+      <td class="c-num">10.3&thinsp;km</td>
+      <td class="c-num">53:21</td>
+      <td class="c-mono">5:10/km</td>
+      <td class="c-num hr-ok">129</td>
+      <td class="c-num">141</td>
+      <td class="c-small">+68/−65m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +68/- 65 m, RPE 16">Elevation +68/- 65 m, RPE 16</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 15</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td class="c-title" title="Lactate Threshold 18km w 5×1200m">&#9733;&nbsp;Lactate Threshold 18km w 5×1200m</td>
+      <td class="c-num">18.1&thinsp;km</td>
+      <td class="c-num">1:28:11</td>
+      <td class="c-mono">4:52/km</td>
+      <td class="c-num hr-ok">145</td>
+      <td class="c-num">167</td>
+      <td class="c-small">+367/−355m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +367/- 355 m, RPE 17">Elevation +367/- 355 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 15</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Double Day PM 7km - 20/60">Double Day PM 7km - 20/60</td>
+      <td class="c-num">7.0&thinsp;km</td>
+      <td class="c-num">35:29</td>
+      <td class="c-mono">5:03/km</td>
+      <td class="c-num hr-ok">124</td>
+      <td class="c-num">133</td>
+      <td class="c-small">+131/−124m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +131/- 124 m, RPE 13">Elevation +131/- 124 m, RPE 13</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 16</td>
+      <td><span class="badge cat-tempo">Tempo LR</span></td>
+      <td class="c-title" title="MLR 23km (4E/11T/5Th/3E) - 14/50">&#9733;&nbsp;MLR 23km (4E/11T/5Th/3E) - 14/50</td>
+      <td class="c-num">23.3&thinsp;km</td>
+      <td class="c-num">1:50:16</td>
+      <td class="c-mono">4:44/km</td>
+      <td class="c-num hr-ok">145</td>
+      <td class="c-num">186</td>
+      <td class="c-small">+484/−401m</td>
+      <td class="c-small">18/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +484/- 401 m, RPE 18">Elevation +484/- 401 m, RPE 18</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 17</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="MLR 17km">MLR 17km</td>
+      <td class="c-num">17.0&thinsp;km</td>
+      <td class="c-num">1:27:54</td>
+      <td class="c-mono">5:09/km</td>
+      <td class="c-num hr-ok">130</td>
+      <td class="c-num">158</td>
+      <td class="c-small">+108/−114m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +108/- 114 m, RPE 15">Elevation +108/- 114 m, RPE 15</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 18</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td class="c-title" title="Tempo 10km - 14/55">&#9733;&nbsp;Tempo 10km - 14/55</td>
+      <td class="c-num">10.0&thinsp;km</td>
+      <td class="c-num">47:19</td>
+      <td class="c-mono">4:43/km</td>
+      <td class="c-num hr-mid">139</td>
+      <td class="c-num">160</td>
+      <td class="c-small">+184/−182m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +184/- 182 m, RPE 17">Elevation +184/- 182 m, RPE 17</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 19</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td class="c-title" title="Sunday Long 29km - 11/80">&#9733;&nbsp;Sunday Long 29km - 11/80</td>
+      <td class="c-num">29.3&thinsp;km</td>
+      <td class="c-num">2:22:03</td>
+      <td class="c-mono">4:50/km</td>
+      <td class="c-num hr-ok">141</td>
+      <td class="c-num">163</td>
+      <td class="c-small">+200/−188m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +200/- 188 m, RPE 17">Elevation +200/- 188 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 20</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest day jog 5km - 12/70">Rest day jog 5km - 12/70</td>
+      <td class="c-num">5.1&thinsp;km</td>
+      <td class="c-num">27:47</td>
+      <td class="c-mono">5:25/km</td>
+      <td class="c-num hr-ok">115</td>
+      <td class="c-num">123</td>
+      <td class="c-small">+80/−80m</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +80/- 80 m, RPE 11">Elevation +80/- 80 m, RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 21</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="GA 14.5km w 10×100m strides">GA 14.5km w 10×100m strides</td>
+      <td class="c-num">14.5&thinsp;km</td>
+      <td class="c-num">1:12:26</td>
+      <td class="c-mono">4:59/km</td>
+      <td class="c-num hr-ok">130</td>
+      <td class="c-num">159</td>
+      <td class="c-small">+274/−274m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +274/- 274 m, RPE 16">Elevation +274/- 274 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 22</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="MLR 16km - 17/75">MLR 16km - 17/75</td>
+      <td class="c-num">16.0&thinsp;km</td>
+      <td class="c-num">1:18:56</td>
+      <td class="c-mono">4:55/km</td>
+      <td class="c-num hr-ok">138</td>
+      <td class="c-num">160</td>
+      <td class="c-small">+250/−197m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +250/- 197 m, RPE 15">Elevation +250/- 197 m, RPE 15</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 23</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="MLR 18km - 18/90">MLR 18km - 18/90</td>
+      <td class="c-num">18.2&thinsp;km</td>
+      <td class="c-num">1:27:06</td>
+      <td class="c-mono">4:46/km</td>
+      <td class="c-num hr-ok">140</td>
+      <td class="c-num">166</td>
+      <td class="c-small">+296/−298m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +296/- 298 m, RPE 17">Elevation +296/- 298 m, RPE 17</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 24</td>
+      <td><span class="badge cat-lt">LT</span></td>
+      <td class="c-title" title="Tempo 15km - 17/85">&#9733;&nbsp;Tempo 15km - 17/85</td>
+      <td class="c-num">15.0&thinsp;km</td>
+      <td class="c-num">1:13:24</td>
+      <td class="c-mono">4:53/km</td>
+      <td class="c-num hr-mid">137</td>
+      <td class="c-num">167</td>
+      <td class="c-small">+88/−90m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +88/- 90 m, RPE 17">Elevation +88/- 90 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 25</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 10km - 17/85">Recovery 10km - 17/85</td>
+      <td class="c-num">10.1&thinsp;km</td>
+      <td class="c-num">52:01</td>
+      <td class="c-mono">5:09/km</td>
+      <td class="c-num hr-ok">127</td>
+      <td class="c-num">152</td>
+      <td class="c-small">+183/−185m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +183/- 185 m, RPE 15">Elevation +183/- 185 m, RPE 15</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 26</td>
+      <td><span class="badge cat-long">Long run</span></td>
+      <td class="c-title" title="Sunday Long 31km w/ hills - 17/85">&#9733;&nbsp;Sunday Long 31km w/ hills - 17/85</td>
+      <td class="c-num">31.0&thinsp;km</td>
+      <td class="c-num">2:43:39</td>
+      <td class="c-mono">5:16/km</td>
+      <td class="c-num hr-ok">142</td>
+      <td class="c-num">175</td>
+      <td class="c-small">+691/−789m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +691/- 789 m, RPE 17">Elevation +691/- 789 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 27</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest day recovery 7km - 11/60">Rest day recovery 7km - 11/60</td>
+      <td class="c-num">7.0&thinsp;km</td>
+      <td class="c-num">37:17</td>
+      <td class="c-mono">5:18/km</td>
+      <td class="c-num hr-ok">115</td>
+      <td class="c-num">126</td>
+      <td class="c-small">+112/−118m</td>
+      <td class="c-small">12/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +112/- 118 m, RPE 12">Elevation +112/- 118 m, RPE 12</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Jan 28</td>
+      <td><span class="badge cat-vo2">VO2max</span></td>
+      <td class="c-title" title="VO₂max 14.5km w 5×600m fast">&#9733;&nbsp;VO₂max 14.5km w 5×600m fast</td>
+      <td class="c-num">14.8&thinsp;km</td>
+      <td class="c-num">1:11:39</td>
+      <td class="c-mono">4:51/km</td>
+      <td class="c-num hr-mid">135</td>
+      <td class="c-num">172</td>
+      <td class="c-small">+155/−143m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +155/- 143 m, RPE 17">Elevation +155/- 143 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 29</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="MLR 24km">MLR 24km</td>
+      <td class="c-num">24.1&thinsp;km</td>
+      <td class="c-num">1:59:53</td>
+      <td class="c-mono">4:58/km</td>
+      <td class="c-num hr-ok">130</td>
+      <td class="c-num">150</td>
+      <td class="c-small">+178/−178m</td>
+      <td class="c-small">17/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +178/- 178 m, RPE 17">Elevation +178/- 178 m, RPE 17</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 30</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 11km w 6×100m strides">Recovery 11km w 6×100m strides</td>
+      <td class="c-num">11.3&thinsp;km</td>
+      <td class="c-num">54:29</td>
+      <td class="c-mono">4:48/km</td>
+      <td class="c-num hr-ok">130</td>
+      <td class="c-num">167</td>
+      <td class="c-small">+129/−132m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +129/- 132 m, RPE 13">Elevation +129/- 132 m, RPE 13</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Jan 31</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 10km - 17/70">Recovery 10km - 17/70</td>
+      <td class="c-num">10.1&thinsp;km</td>
+      <td class="c-num">52:34</td>
+      <td class="c-mono">5:12/km</td>
+      <td class="c-num hr-ok">127</td>
+      <td class="c-num">141</td>
+      <td class="c-small">+73/−66m</td>
+      <td class="c-small">15/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +73/- 66 m, RPE 15">Elevation +73/- 66 m, RPE 15</td>
+    </tr>
+    <tr class="month-hdr">
+      <td colspan="12">
+        <span class="mh-name">February 2025</span>
+        <span class="mh-stats">8 sessions &bull; 86 km &bull; 1 key</span>
+      </td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Feb 01</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 14km - 18/95">Recovery 14km - 18/95</td>
+      <td class="c-num">14.0&thinsp;km</td>
+      <td class="c-num">1:10:00</td>
+      <td class="c-mono">4:59/km</td>
+      <td class="c-num hr-mid">134</td>
+      <td class="c-num">154</td>
+      <td class="c-small">+86/−84m</td>
+      <td class="c-small">13/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +86/- 84 m, RPE 13">Elevation +86/- 84 m, RPE 13</td>
+    </tr>
+    <tr class="run-row key-row">
+      <td class="c-date">Feb 02</td>
+      <td><span class="badge cat-tempo">Tempo LR</span></td>
+      <td class="c-title" title="Tempo 21km - 18/90">&#9733;&nbsp;Tempo 21km - 18/90</td>
+      <td class="c-num">21.2&thinsp;km</td>
+      <td class="c-num">1:39:47</td>
+      <td class="c-mono">4:42/km</td>
+      <td class="c-num hr-ok">150</td>
+      <td class="c-num">175</td>
+      <td class="c-small">+253/−251m</td>
+      <td class="c-small">18/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +253/- 251 m, RPE 18">Elevation +253/- 251 m, RPE 18</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Feb 03</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Rest Day jog 4km - 16/95">Rest Day jog 4km - 16/95</td>
+      <td class="c-num">4.0&thinsp;km</td>
+      <td class="c-num">21:19</td>
+      <td class="c-mono">5:17/km</td>
+      <td class="c-num hr-mid">140</td>
+      <td class="c-num">140</td>
+      <td class="c-small">—</td>
+      <td class="c-small">9/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="RPE 9">RPE 9</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Feb 04</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 11km - 12/70">Recovery 11km - 12/70</td>
+      <td class="c-num">11.2&thinsp;km</td>
+      <td class="c-num">58:16</td>
+      <td class="c-mono">5:12/km</td>
+      <td class="c-num hr-ok">122</td>
+      <td class="c-num">135</td>
+      <td class="c-small">+84/−86m</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +84/- 86 m, RPE 11">Elevation +84/- 86 m, RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Feb 05</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Easy w/ 4km speed">Easy w/ 4km speed</td>
+      <td class="c-num">11.5&thinsp;km</td>
+      <td class="c-num">53:47</td>
+      <td class="c-mono">4:40/km</td>
+      <td class="c-num hr-ok">137</td>
+      <td class="c-num">173</td>
+      <td class="c-small">+136/−136m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="Elevation +136/- 136 m, RPE 16">Elevation +136/- 136 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Feb 06</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 8km - 16/65">Recovery 8km - 16/65</td>
+      <td class="c-num">8.1&thinsp;km</td>
+      <td class="c-num">42:25</td>
+      <td class="c-mono">5:14/km</td>
+      <td class="c-num hr-ok">127</td>
+      <td class="c-num">142</td>
+      <td class="c-small">+58/−63m</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +58/- 63 m, RPE 11">Elevation +58/- 63 m, RPE 11</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Feb 07</td>
+      <td><span class="badge cat-rec">Recovery</span></td>
+      <td class="c-title" title="Recovery 8km w/ 6×100m strides">Recovery 8km w/ 6×100m strides</td>
+      <td class="c-num">8.4&thinsp;km</td>
+      <td class="c-num">39:46</td>
+      <td class="c-mono">4:43/km</td>
+      <td class="c-num hr-mid">138</td>
+      <td class="c-num">162</td>
+      <td class="c-small">+68/−69m</td>
+      <td class="c-small">16/20</td>
+      <td><span class="badge cmp-ok">✓</span></td>
+      <td class="c-small c-note" title="Elevation +68/- 69 m, RPE 16">Elevation +68/- 69 m, RPE 16</td>
+    </tr>
+    <tr class="run-row">
+      <td class="c-date">Feb 08</td>
+      <td><span class="badge cat-ga">GA</span></td>
+      <td class="c-title" title="Easy 7km (pre-race day)">Easy 7km (pre-race day)</td>
+      <td class="c-num">7.1&thinsp;km</td>
+      <td class="c-num">36:04</td>
+      <td class="c-mono">5:05/km</td>
+      <td class="c-num hr-ok">125</td>
+      <td class="c-num">132</td>
+      <td class="c-small">+44/−45m</td>
+      <td class="c-small">11/20</td>
+      <td><span class="badge cmp-ok">✓ On</span></td>
+      <td class="c-small c-note" title="Elevation +44/- 45 m, RPE 11">Elevation +44/- 45 m, RPE 11</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- .page -->
+
+<footer>
+  <strong>Standard Chartered Hong Kong Marathon 2025</strong> &bull; Race &amp; Training Report &bull; Generated from Runalyze data &bull;
+  Build: 9 Dec 2024 – 8 Feb 2025 &bull; Race: 9 Feb 2025 &bull; Finish: 3:06:08 &bull; PB &#127942;
+</footer>
+
+</body>
+</html>
